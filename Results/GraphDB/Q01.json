@@ -1,0 +1,27 @@
+{
+  "head": {
+    "vars": [
+      "target",
+      "label",
+      "organism"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "target": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/target/CHEMBL4822"
+        },
+        "label": {
+          "type": "literal",
+          "value": "Human beta-secretase 1 BACE1"
+        },
+        "organism": {
+          "type": "literal",
+          "value": "Homo sapiens"
+        }
+      }
+    ]
+  }
+}

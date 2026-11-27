@@ -1,0 +1,12 @@
+# Q13: How do BACE source class labels distribute above and below an illustrative pIC50 cutoff of 6?
+# Lecture slides: 7, 11, 12, 13, 32. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?sourceClass ?aboveCutoff (COUNT(?compound) AS ?count)
+WHERE {
+  ?compound nl:sourceClass ?sourceClass .
+  ?compound nl:hasMeasurement/nl:pIC50 ?p .
+  BIND(?p >= 6 AS ?aboveCutoff)
+}
+GROUP BY ?sourceClass ?aboveCutoff
+ORDER BY ?sourceClass ?aboveCutoff

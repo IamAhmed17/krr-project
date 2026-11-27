@@ -1,0 +1,76 @@
+{
+  "reasoner": "HermiT 1.4.3.456",
+  "execution": "Installed Java reasoner, command line; no GUI screenshot claimed",
+  "cases": [
+    {
+      "case": "production_graph",
+      "file": "RDF_Knowledge_Graph/explicit_combined.ttl",
+      "expected_consistent": true,
+      "actual_consistent": true,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "Full revised schema and all archived instance records.",
+      "log": "Results/Reasoner/production_graph.txt"
+    },
+    {
+      "case": "valid_control",
+      "file": "Ontology/Reasoner_Tests/valid_control.owl",
+      "expected_consistent": true,
+      "actual_consistent": true,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "One assay per observation is consistent.",
+      "log": "Results/Reasoner/valid_control.txt"
+    },
+    {
+      "case": "functional_equality",
+      "file": "Ontology/Reasoner_Tests/functional_equality.owl",
+      "expected_consistent": true,
+      "actual_consistent": true,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "Two named assay values need not be different; functionality entails AssayA sameAs AssayB.",
+      "log": "Results/Reasoner/functional_equality.txt"
+    },
+    {
+      "case": "wrong_two_distinct_assays",
+      "file": "Ontology/Reasoner_Tests/wrong_two_distinct_assays.owl",
+      "expected_consistent": false,
+      "actual_consistent": false,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "Functional measuredInAssay cannot have two explicitly different fillers.",
+      "log": "Results/Reasoner/wrong_two_distinct_assays.txt"
+    },
+    {
+      "case": "wrong_two_pic50_values",
+      "file": "Ontology/Reasoner_Tests/wrong_two_pic50_values.owl",
+      "expected_consistent": false,
+      "actual_consistent": false,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "Functional pIC50 cannot have two unequal decimal values on one observation.",
+      "log": "Results/Reasoner/wrong_two_pic50_values.txt"
+    },
+    {
+      "case": "wrong_shared_observation",
+      "file": "Ontology/Reasoner_Tests/wrong_shared_observation.owl",
+      "expected_consistent": false,
+      "actual_consistent": false,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "Inverse-functional hasMeasurement cannot assign one observation to two explicitly different compound records.",
+      "log": "Results/Reasoner/wrong_shared_observation.txt"
+    },
+    {
+      "case": "wrong_self_measurement",
+      "file": "Ontology/Reasoner_Tests/wrong_self_measurement.owl",
+      "expected_consistent": false,
+      "actual_consistent": false,
+      "owl2_dl": true,
+      "passed": true,
+      "explanation": "Self-link violates irreflexivity and also causes disjoint Compound/Measurement typing.",
+      "log": "Results/Reasoner/wrong_self_measurement.txt"
+    }
+  ]
+}

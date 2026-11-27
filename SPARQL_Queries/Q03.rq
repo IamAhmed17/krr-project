@@ -1,0 +1,15 @@
+# Q03: Which ChEMBL compounds have exact IC50 <= 1000 nM and which assays and publications support those observations?
+# Lecture slides: 5, 7, 9, 12, 25. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?compound ?measurement ?nM ?assay ?publication ?doi
+WHERE {
+  ?compound a nl:Compound .
+  ?compound nl:hasMeasurement ?measurement .
+  ?measurement nl:ic50nM ?nM .
+  ?measurement nl:measuredInAssay ?assay .
+  ?assay nl:reportedIn ?publication .
+  OPTIONAL { ?publication nl:doi ?doi . }
+  FILTER(?nM <= 1000)
+}
+ORDER BY ?nM ?compound

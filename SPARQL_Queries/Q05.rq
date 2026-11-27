@@ -1,0 +1,10 @@
+# Q05: Which publications support each ChEMBL observation through inferred assay provenance?
+# Lecture slides: 2, 4, 9, 12. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?measurement ?publication ?year
+WHERE {
+  ?measurement nl:supportedByPublication ?publication .
+  OPTIONAL { ?publication nl:year ?year . }
+}
+ORDER BY ?measurement ?publication

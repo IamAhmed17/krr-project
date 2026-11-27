@@ -1,0 +1,92 @@
+[
+  {
+    "query": "Q01",
+    "rows": 1,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q02",
+    "rows": 484,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q03",
+    "rows": 29,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q04",
+    "rows": 93,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q05",
+    "rows": 100,
+    "explicit_only_rows": 0,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q06",
+    "rows": 6,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q07",
+    "rows": 1513,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q08",
+    "rows": 1,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q09",
+    "rows": 1,
+    "explicit_only_rows": 1,
+    "explicit_only_count": "0"
+  },
+  {
+    "query": "Q10",
+    "rows": 1,
+    "explicit_only_rows": 0,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q11",
+    "rows": 12,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q12",
+    "rows": 1,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q13",
+    "rows": 4,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q14",
+    "rows": 95,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  },
+  {
+    "query": "Q15",
+    "rows": 60,
+    "explicit_only_rows": null,
+    "explicit_only_count": null
+  }
+]

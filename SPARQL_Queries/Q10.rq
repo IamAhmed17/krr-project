@@ -1,0 +1,10 @@
+# Q10: Which targets are associated with measurements through the broader inferred relationship?
+# Lecture slides: 2, 4, 6, 12, 13. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?target (COUNT(DISTINCT ?measurement) AS ?count)
+WHERE {
+  ?measurement nl:associatedWithTarget ?target .
+}
+GROUP BY ?target
+ORDER BY ?target

@@ -1,0 +1,7 @@
+﻿dataset,endpoint,count
+https://w3id.org/neurolead/resource/dataset/bace,IC50,1513
+https://w3id.org/neurolead/resource/dataset/chembl,EC50,2
+https://w3id.org/neurolead/resource/dataset/chembl,IC50,42
+https://w3id.org/neurolead/resource/dataset/chembl,Inhibition,31
+https://w3id.org/neurolead/resource/dataset/chembl,Ki,15
+https://w3id.org/neurolead/resource/dataset/chembl,k obs / 1,10

@@ -1,0 +1,16 @@
+# Q15: Which ChEMBL observations cannot be used as exact positive IC50 in nM, and what values or comments are available?
+# Lecture slides: 4, 9, 12, 16. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?measurement ?endpoint ?value ?relation ?units ?comment
+WHERE {
+  ?measurement a nl:Measurement .
+  ?measurement nl:fromDataset <https://w3id.org/neurolead/resource/dataset/chembl> .
+  ?measurement nl:endpoint ?endpoint .
+  FILTER NOT EXISTS { ?measurement nl:ic50nM ?nM . }
+  OPTIONAL { ?measurement nl:standardValue ?value . }
+  OPTIONAL { ?measurement nl:standardRelation ?relation . }
+  OPTIONAL { ?measurement nl:standardUnits ?units . }
+  OPTIONAL { ?measurement nl:activityComment ?comment . }
+}
+ORDER BY ?measurement

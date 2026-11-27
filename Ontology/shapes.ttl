@@ -1,0 +1,22 @@
+@prefix nl: <https://w3id.org/neurolead/schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix shape: <https://w3id.org/neurolead/shapes#> .
+shape:MeasurementShape a sh:NodeShape; sh:targetClass nl:Measurement;
+ sh:property [ sh:path nl:measuredTarget; sh:minCount 1; sh:maxCount 1; sh:class nl:Target ];
+ sh:property [ sh:path nl:fromDataset; sh:minCount 1; sh:maxCount 1; sh:class nl:Dataset ];
+ sh:property [ sh:path nl:endpoint; sh:minCount 1; sh:datatype xsd:string ];
+ sh:property [ sh:path nl:pIC50; sh:datatype xsd:decimal ];
+ sh:property [ sh:path nl:ic50nM; sh:datatype xsd:decimal; sh:minExclusive 0 ] .
+shape:CompoundShape a sh:NodeShape; sh:targetClass nl:Compound;
+ sh:property [ sh:path nl:sourceId; sh:minCount 1; sh:maxCount 1; sh:datatype xsd:string ];
+ sh:property [ sh:path nl:hasMeasurement; sh:minCount 1; sh:class nl:Measurement ];
+ sh:property [ sh:path nl:hasPropertyProfile; sh:minCount 1; sh:maxCount 1; sh:class nl:MolecularPropertyProfile ] .
+shape:AssayShape a sh:NodeShape; sh:targetClass nl:Assay;
+ sh:property [ sh:path nl:hasTarget; sh:minCount 1; sh:maxCount 1; sh:class nl:Target ];
+ sh:property [ sh:path nl:reportedIn; sh:minCount 1; sh:class nl:Publication ];
+ sh:property [ sh:path nl:confidenceScore; sh:minInclusive 0; sh:maxInclusive 9; sh:datatype xsd:integer ] .
+shape:ProfileShape a sh:NodeShape; sh:targetClass nl:MolecularPropertyProfile;
+ sh:property [ sh:path nl:molecularWeight; sh:datatype xsd:decimal; sh:minExclusive 0 ];
+ sh:property [ sh:path nl:hba; sh:datatype xsd:integer; sh:minInclusive 0 ];
+ sh:property [ sh:path nl:hbd; sh:datatype xsd:integer; sh:minInclusive 0 ] .

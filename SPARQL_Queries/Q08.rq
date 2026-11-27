@@ -1,0 +1,10 @@
+# Q08: Which source datasets can be reached from compound BACE_1 through measurements or property profiles?
+# Lecture slides: 6, 12, 15, 32, 34. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT DISTINCT ?dataset
+WHERE {
+  <https://w3id.org/neurolead/resource/compound/bace/BACE_1>
+    (nl:hasMeasurement|nl:hasPropertyProfile)/nl:fromDataset ?dataset .
+}
+ORDER BY ?dataset

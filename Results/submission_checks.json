@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "Archived source checksum bace.csv",
+      "passed": true
+    },
+    {
+      "check": "Archived source checksum chembl_bace1_target.json",
+      "passed": true
+    },
+    {
+      "check": "Archived source checksum chembl_bace1_activities.json",
+      "passed": true
+    },
+    {
+      "check": "Archived source checksum chembl_bace1_molecules.json",
+      "passed": true
+    },
+    {
+      "check": "Archived source checksum chembl_bace1_assays.json",
+      "passed": true
+    },
+    {
+      "check": "Archived source checksum chembl_bace1_documents.json",
+      "passed": true
+    },
+    {
+      "check": "Archived source checksum chembl_status.json",
+      "passed": true
+    },
+    {
+      "check": "OWL RDF/XML and Turtle schema are isomorphic",
+      "passed": true
+    },
+    {
+      "check": "At least 500 asserted instance triples",
+      "passed": true
+    },
+    {
+      "check": "At least 10 classes",
+      "passed": true
+    },
+    {
+      "check": "At least 8 object properties",
+      "passed": true
+    },
+    {
+      "check": "SPARQL shortlist equals independent CSV filtering",
+      "passed": true
+    },
+    {
+      "check": "IC50 normalized fields match eligible exact nM source rows",
+      "passed": true
+    },
+    {
+      "check": "All ChEMBL molecules references resolve",
+      "passed": true
+    },
+    {
+      "check": "All ChEMBL assays references resolve",
+      "passed": true
+    },
+    {
+      "check": "All ChEMBL documents references resolve",
+      "passed": true
+    },
+    {
+      "check": "Four independently verified local inference conclusions",
+      "passed": true
+    },
+    {
+      "check": "All 15 GraphDB queries match local results",
+      "passed": true
+    },
+    {
+      "check": "Four GraphDB conclusions absent explicitly and present with inference",
+      "passed": true
+    },
+    {
+      "check": "Imported explicit count matches schema plus ABox",
+      "passed": true
+    },
+    {
+      "check": "SHACL valid minimal measurement passes",
+      "passed": true
+    },
+    {
+      "check": "SHACL detects a missing required measurement target",
+      "passed": true
+    }
+  ]
+}

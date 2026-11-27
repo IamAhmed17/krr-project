@@ -1,0 +1,17 @@
+# Q02: Which BACE compounds have pIC50 >= 6, MW <= 500, ALogP <= 5, HBA <= 10 and HBD <= 5?
+# Lecture slides: 4, 5, 7, 12, 25. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?compound ?pIC50 ?mw ?logP ?hba ?hbd
+WHERE {
+  ?compound a nl:BACECompound .
+  ?compound nl:hasMeasurement ?measurement .
+  ?measurement nl:pIC50 ?pIC50 .
+  ?compound nl:hasPropertyProfile ?profile .
+  ?profile nl:molecularWeight ?mw .
+  ?profile nl:alogP ?logP .
+  ?profile nl:hba ?hba .
+  ?profile nl:hbd ?hbd .
+  FILTER(?pIC50 >= 6 && ?mw <= 500 && ?logP <= 5 && ?hba <= 10 && ?hbd <= 5)
+}
+ORDER BY DESC(?pIC50) ?compound

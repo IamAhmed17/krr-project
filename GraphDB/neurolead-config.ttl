@@ -1,0 +1,23 @@
+@prefix rep: <http://www.openrdf.org/config/repository#> .
+@prefix sr: <http://www.openrdf.org/config/repository/sail#> .
+@prefix sail: <http://www.openrdf.org/config/sail#> .
+@prefix owlim: <http://www.ontotext.com/config/graphdb#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+[] a rep:Repository;
+ rep:repositoryID "neurolead-iteration1-owlrl";
+ rdfs:label "NeuroLead Iteration 1 BACE1 evidence";
+ rep:repositoryImpl [
+  rep:repositoryType "graphdb:SailRepository";
+  sr:sailImpl [
+   sail:sailType "graphdb:Sail";
+   owlim:ruleset "owl2-rl";
+   owlim:repository-type "file-repository";
+   owlim:storage-folder "storage";
+   owlim:check-for-inconsistencies "true";
+   owlim:enable-context-index "true";
+   owlim:entity-index-size "100000";
+   owlim:entity-id-size "32";
+   owlim:query-timeout "60";
+   owlim:query-limit-results "0"
+  ]
+ ] .

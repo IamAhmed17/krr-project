@@ -1,0 +1,231 @@
+{
+  "classes": {
+    "ChemicalEntity": [
+      null,
+      "A chemical entity represented by a source record."
+    ],
+    "Compound": [
+      "ChemicalEntity",
+      "A compound record; separate source identifiers do not assert identity."
+    ],
+    "BACECompound": [
+      "Compound",
+      "A compound record in the MoleculeNet BACE CSV."
+    ],
+    "BACEActiveLabelCompound": [
+      "BACECompound",
+      "A BACE record with source Class equal to 1; not a clinical efficacy claim."
+    ],
+    "ChEMBLCompound": [
+      "Compound",
+      "A compound record identified by ChEMBL."
+    ],
+    "MolecularPropertyProfile": [
+      null,
+      "Source-specific computed molecular descriptors for a compound."
+    ],
+    "Target": [
+      null,
+      "The biological entity assigned as a measurement or assay target."
+    ],
+    "ProteinTarget": [
+      "Target",
+      "A protein target."
+    ],
+    "Assay": [
+      null,
+      "An assay recorded in ChEMBL."
+    ],
+    "BindingAssay": [
+      "Assay",
+      "A source assay with assay_type B."
+    ],
+    "FunctionalAssay": [
+      "Assay",
+      "A source assay with assay_type F."
+    ],
+    "Measurement": [
+      null,
+      "A source activity observation, preserving endpoint, relation and units."
+    ],
+    "IC50Measurement": [
+      "Measurement",
+      "An observation whose source endpoint is IC50."
+    ],
+    "KiMeasurement": [
+      "Measurement",
+      "An observation whose source endpoint is Ki."
+    ],
+    "Publication": [
+      null,
+      "A publication identified by a ChEMBL document record."
+    ],
+    "Dataset": [
+      null,
+      "An archived source dataset or API subset."
+    ],
+    "Organism": [
+      null,
+      "A biological organism associated with a target."
+    ]
+  },
+  "object_properties": {
+    "hasMeasurement": [
+      "Compound",
+      "Measurement",
+      "Links a compound to an activity observation."
+    ],
+    "hasPropertyProfile": [
+      "Compound",
+      "MolecularPropertyProfile",
+      "Links source molecular descriptors."
+    ],
+    "measuredTarget": [
+      "Measurement",
+      "Target",
+      "Target assigned to this observation by its source."
+    ],
+    "associatedWithTarget": [
+      "Measurement",
+      "Target",
+      "General association inferred from measuredTarget."
+    ],
+    "measuredInAssay": [
+      "Measurement",
+      "Assay",
+      "Assay in which an observation was recorded."
+    ],
+    "hasTarget": [
+      "Assay",
+      "Target",
+      "Target assigned to an assay."
+    ],
+    "reportedIn": [
+      "Assay",
+      "Publication",
+      "Publication reporting an assay."
+    ],
+    "inOrganism": [
+      "Target",
+      "Organism",
+      "Organism of a target."
+    ],
+    "fromDataset": [
+      null,
+      "Dataset",
+      "Source membership of a record."
+    ],
+    "supportedByPublication": [
+      "Measurement",
+      "Publication",
+      "Inferred through measuredInAssay followed by reportedIn."
+    ],
+    "hasAssayEvidenceForTarget": [
+      "Compound",
+      "Target",
+      "Inferred from compound to measurement to assay to target."
+    ]
+  },
+  "datatype_properties": {
+    "sourceId": [
+      null,
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "smiles": [
+      "Compound",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "sourceRow": [
+      "BACECompound",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "sourceClass": [
+      "BACECompound",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "pIC50": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#decimal"
+    ],
+    "endpoint": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "standardValue": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#decimal"
+    ],
+    "standardRelation": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "standardUnits": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "ic50nM": [
+      "IC50Measurement",
+      "http://www.w3.org/2001/XMLSchema#decimal"
+    ],
+    "activityComment": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "validityComment": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "potentialDuplicate": [
+      "Measurement",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "molecularWeight": [
+      "MolecularPropertyProfile",
+      "http://www.w3.org/2001/XMLSchema#decimal"
+    ],
+    "alogP": [
+      "MolecularPropertyProfile",
+      "http://www.w3.org/2001/XMLSchema#decimal"
+    ],
+    "hba": [
+      "MolecularPropertyProfile",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "hbd": [
+      "MolecularPropertyProfile",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "psa": [
+      "MolecularPropertyProfile",
+      "http://www.w3.org/2001/XMLSchema#decimal"
+    ],
+    "assayDescription": [
+      "Assay",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "assayType": [
+      "Assay",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "confidenceScore": [
+      "Assay",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "doi": [
+      "Publication",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "year": [
+      "Publication",
+      "http://www.w3.org/2001/XMLSchema#integer"
+    ],
+    "journal": [
+      "Publication",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ],
+    "title": [
+      "Publication",
+      "http://www.w3.org/2001/XMLSchema#string"
+    ]
+  }
+}

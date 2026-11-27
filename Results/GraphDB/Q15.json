@@ -1,0 +1,1306 @@
+{
+  "head": {
+    "vars": [
+      "measurement",
+      "endpoint",
+      "value",
+      "relation",
+      "units",
+      "comment"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/100298"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "30.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/100299"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "66.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/104243"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "42.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/104244"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "<"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/104245"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "54.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/104246"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "33.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/265733"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "10491.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/270860"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "3134.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/272187"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "22423.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/275748"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "1129.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/281791"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "1.6"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/282967"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "50.1"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/286491"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "61.4"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/286492"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "5808.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/292639"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2.5"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/293794"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "9.4"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/295171"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "5.9"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/295172"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0.32"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/298965"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "8.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/35255"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Determined"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/35269"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Active"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/38924"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Active"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/40011"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Active"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/400255"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "EC50"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "10000.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/408831"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "IC50"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100000.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": ">"
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/416943"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "EC50"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "4000.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/428864"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "IC50"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100000.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": ">"
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/43619"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Active"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/480239"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "10.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/49937"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Determined"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/49947"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Determined"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/505282"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "68.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "nM"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/57423"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Active"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/69072"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Active"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/70477"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1"
+        },
+        "comment": {
+          "type": "literal",
+          "value": "Not Determined"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/72311"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "47.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/73300"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "64.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/73301"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "34.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/74375"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "<"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/76678"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "<"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/77711"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "57.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/78856"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "90.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": ">"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/78858"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "41.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/80011"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "34.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/80012"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "60.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/82296"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "<"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/83280"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "30.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/85368"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "36.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/85369"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "57.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/86239"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "22.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/88357"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "<"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/88358"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "67.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/90243"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "25.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/90244"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "78.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/93290"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "53.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/93291"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "<"
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/95280"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "26.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/95281"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "41.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/96297"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "24.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      },
+      {
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/98438"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition"
+        },
+        "value": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "56.0"
+        },
+        "relation": {
+          "type": "literal",
+          "value": "="
+        },
+        "units": {
+          "type": "literal",
+          "value": "%"
+        }
+      }
+    ]
+  }
+}

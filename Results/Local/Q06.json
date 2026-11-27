@@ -1,0 +1,109 @@
+{
+  "results": {
+    "bindings": [
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/bace"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "IC50",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "count": {
+          "type": "literal",
+          "value": "1513",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/chembl"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "EC50",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "count": {
+          "type": "literal",
+          "value": "2",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/chembl"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "IC50",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "count": {
+          "type": "literal",
+          "value": "42",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/chembl"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Inhibition",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "count": {
+          "type": "literal",
+          "value": "31",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/chembl"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "Ki",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "count": {
+          "type": "literal",
+          "value": "15",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      },
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/chembl"
+        },
+        "endpoint": {
+          "type": "literal",
+          "value": "k obs / 1",
+          "datatype": "http://www.w3.org/2001/XMLSchema#string"
+        },
+        "count": {
+          "type": "literal",
+          "value": "10",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  },
+  "head": {
+    "vars": [
+      "dataset",
+      "endpoint",
+      "count"
+    ]
+  }
+}

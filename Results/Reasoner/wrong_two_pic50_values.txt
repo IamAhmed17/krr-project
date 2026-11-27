@@ -1,0 +1,6 @@
+HermiT 1.4.3.456 (installed Protégé plugin)
+FILE: wrong_two_pic50_values.owl
+OWL2_DL: true
+CONSISTENT: false
+
+STDERR

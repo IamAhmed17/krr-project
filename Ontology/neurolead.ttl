@@ -1,0 +1,295 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix nl: <https://w3id.org/neurolead/schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dct:title a owl:AnnotationProperty .
+
+<https://w3id.org/neurolead/schema> a owl:Ontology ;
+    dct:title "NeuroLead BACE1 evidence ontology" ;
+    owl:versionInfo "Iteration 1 version 1.1 property audit" .
+
+nl:BACEActiveLabelCompound a owl:Class ;
+    rdfs:label "BACEActiveLabelCompound" ;
+    rdfs:comment "A BACE record with source Class equal to 1; not a clinical efficacy claim." ;
+    rdfs:subClassOf nl:BACECompound .
+
+nl:BindingAssay a owl:Class ;
+    rdfs:label "BindingAssay" ;
+    rdfs:comment "A source assay with assay_type B." ;
+    rdfs:subClassOf nl:Assay .
+
+nl:ChEMBLCompound a owl:Class ;
+    rdfs:label "ChEMBLCompound" ;
+    rdfs:comment "A compound record identified by ChEMBL." ;
+    rdfs:subClassOf nl:Compound .
+
+nl:FunctionalAssay a owl:Class ;
+    rdfs:label "FunctionalAssay" ;
+    rdfs:comment "A source assay with assay_type F." ;
+    rdfs:subClassOf nl:Assay .
+
+nl:KiMeasurement a owl:Class ;
+    rdfs:label "KiMeasurement" ;
+    rdfs:comment "An observation whose source endpoint is Ki." ;
+    rdfs:subClassOf nl:Measurement .
+
+nl:ProteinTarget a owl:Class ;
+    rdfs:label "ProteinTarget" ;
+    rdfs:comment "A protein target." ;
+    rdfs:subClassOf nl:Target .
+
+nl:activityComment a owl:DatatypeProperty ;
+    rdfs:label "activityComment" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:string .
+
+nl:alogP a owl:DatatypeProperty ;
+    rdfs:label "alogP" ;
+    rdfs:domain nl:MolecularPropertyProfile ;
+    rdfs:range xsd:decimal .
+
+nl:assayDescription a owl:DatatypeProperty ;
+    rdfs:label "assayDescription" ;
+    rdfs:domain nl:Assay ;
+    rdfs:range xsd:string .
+
+nl:assayType a owl:DatatypeProperty ;
+    rdfs:label "assayType" ;
+    rdfs:domain nl:Assay ;
+    rdfs:range xsd:string .
+
+nl:confidenceScore a owl:DatatypeProperty ;
+    rdfs:label "confidenceScore" ;
+    rdfs:domain nl:Assay ;
+    rdfs:range xsd:integer .
+
+nl:doi a owl:DatatypeProperty ;
+    rdfs:label "doi" ;
+    rdfs:domain nl:Publication ;
+    rdfs:range xsd:string .
+
+nl:endpoint a owl:DatatypeProperty ;
+    rdfs:label "endpoint" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:string .
+
+nl:fromDataset a owl:ObjectProperty ;
+    rdfs:label "fromDataset" ;
+    rdfs:comment "Source membership of a record." ;
+    rdfs:range nl:Dataset .
+
+nl:hasAssayEvidenceForTarget a owl:ObjectProperty ;
+    rdfs:label "hasAssayEvidenceForTarget" ;
+    rdfs:comment "Inferred from compound to measurement to assay to target." ;
+    rdfs:domain nl:Compound ;
+    rdfs:range nl:Target ;
+    owl:propertyChainAxiom ( nl:hasMeasurement nl:measuredInAssay nl:hasTarget ) .
+
+nl:hasPropertyProfile a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hasPropertyProfile" ;
+    rdfs:comment "Links source molecular descriptors." ;
+    rdfs:domain nl:Compound ;
+    rdfs:range nl:MolecularPropertyProfile .
+
+nl:hba a owl:DatatypeProperty ;
+    rdfs:label "hba" ;
+    rdfs:domain nl:MolecularPropertyProfile ;
+    rdfs:range xsd:integer .
+
+nl:hbd a owl:DatatypeProperty ;
+    rdfs:label "hbd" ;
+    rdfs:domain nl:MolecularPropertyProfile ;
+    rdfs:range xsd:integer .
+
+nl:ic50nM a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "ic50nM" ;
+    rdfs:domain nl:IC50Measurement ;
+    rdfs:range xsd:decimal .
+
+nl:inOrganism a owl:ObjectProperty ;
+    rdfs:label "inOrganism" ;
+    rdfs:comment "Organism of a target." ;
+    rdfs:domain nl:Target ;
+    rdfs:range nl:Organism .
+
+nl:journal a owl:DatatypeProperty ;
+    rdfs:label "journal" ;
+    rdfs:domain nl:Publication ;
+    rdfs:range xsd:string .
+
+nl:molecularWeight a owl:DatatypeProperty ;
+    rdfs:label "molecularWeight" ;
+    rdfs:domain nl:MolecularPropertyProfile ;
+    rdfs:range xsd:decimal .
+
+nl:pIC50 a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "pIC50" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:decimal .
+
+nl:potentialDuplicate a owl:DatatypeProperty ;
+    rdfs:label "potentialDuplicate" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:integer .
+
+nl:psa a owl:DatatypeProperty ;
+    rdfs:label "psa" ;
+    rdfs:domain nl:MolecularPropertyProfile ;
+    rdfs:range xsd:decimal .
+
+nl:smiles a owl:DatatypeProperty ;
+    rdfs:label "smiles" ;
+    rdfs:domain nl:Compound ;
+    rdfs:range xsd:string .
+
+nl:sourceClass a owl:DatatypeProperty ;
+    rdfs:label "sourceClass" ;
+    rdfs:domain nl:BACECompound ;
+    rdfs:range xsd:integer .
+
+nl:sourceId a owl:DatatypeProperty ;
+    rdfs:label "sourceId" ;
+    rdfs:range xsd:string .
+
+nl:sourceRow a owl:DatatypeProperty ;
+    rdfs:label "sourceRow" ;
+    rdfs:domain nl:BACECompound ;
+    rdfs:range xsd:integer .
+
+nl:standardRelation a owl:DatatypeProperty ;
+    rdfs:label "standardRelation" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:string .
+
+nl:standardUnits a owl:DatatypeProperty ;
+    rdfs:label "standardUnits" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:string .
+
+nl:standardValue a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "standardValue" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:decimal .
+
+nl:supportedByPublication a owl:ObjectProperty ;
+    rdfs:label "supportedByPublication" ;
+    rdfs:comment "Inferred through measuredInAssay followed by reportedIn." ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range nl:Publication ;
+    owl:propertyChainAxiom ( nl:measuredInAssay nl:reportedIn ) .
+
+nl:title a owl:DatatypeProperty ;
+    rdfs:label "title" ;
+    rdfs:domain nl:Publication ;
+    rdfs:range xsd:string .
+
+nl:validityComment a owl:DatatypeProperty ;
+    rdfs:label "validityComment" ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range xsd:string .
+
+nl:year a owl:DatatypeProperty ;
+    rdfs:label "year" ;
+    rdfs:domain nl:Publication ;
+    rdfs:range xsd:integer .
+
+nl:ChemicalEntity a owl:Class ;
+    rdfs:label "ChemicalEntity" ;
+    rdfs:comment "A chemical entity represented by a source record." .
+
+nl:Dataset a owl:Class ;
+    rdfs:label "Dataset" ;
+    rdfs:comment "An archived source dataset or API subset." .
+
+nl:IC50Measurement a owl:Class ;
+    rdfs:label "IC50Measurement" ;
+    rdfs:comment "An observation whose source endpoint is IC50." ;
+    rdfs:subClassOf nl:Measurement .
+
+nl:Organism a owl:Class ;
+    rdfs:label "Organism" ;
+    rdfs:comment "A biological organism associated with a target." .
+
+nl:associatedWithTarget a owl:ObjectProperty ;
+    rdfs:label "associatedWithTarget" ;
+    rdfs:comment "General association inferred from measuredTarget." ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range nl:Target .
+
+nl:hasMeasurement a owl:AsymmetricProperty,
+        owl:InverseFunctionalProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty ;
+    rdfs:label "hasMeasurement" ;
+    rdfs:comment "Links a compound to an activity observation." ;
+    rdfs:domain nl:Compound ;
+    rdfs:range nl:Measurement .
+
+nl:hasTarget a owl:ObjectProperty ;
+    rdfs:label "hasTarget" ;
+    rdfs:comment "Target assigned to an assay." ;
+    rdfs:domain nl:Assay ;
+    rdfs:range nl:Target .
+
+nl:measuredTarget a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "measuredTarget" ;
+    rdfs:comment "Target assigned to this observation by its source." ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range nl:Target ;
+    rdfs:subPropertyOf nl:associatedWithTarget .
+
+nl:reportedIn a owl:ObjectProperty ;
+    rdfs:label "reportedIn" ;
+    rdfs:comment "Publication reporting an assay." ;
+    rdfs:domain nl:Assay ;
+    rdfs:range nl:Publication .
+
+nl:measuredInAssay a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "measuredInAssay" ;
+    rdfs:comment "Assay in which an observation was recorded." ;
+    rdfs:domain nl:Measurement ;
+    rdfs:range nl:Assay .
+
+nl:BACECompound a owl:Class ;
+    rdfs:label "BACECompound" ;
+    rdfs:comment "A compound record in the MoleculeNet BACE CSV." ;
+    rdfs:subClassOf nl:Compound .
+
+nl:Compound a owl:Class ;
+    rdfs:label "Compound" ;
+    rdfs:comment "A compound record; separate source identifiers do not assert identity." ;
+    rdfs:subClassOf nl:ChemicalEntity ;
+    owl:disjointWith nl:Measurement .
+
+nl:MolecularPropertyProfile a owl:Class ;
+    rdfs:label "MolecularPropertyProfile" ;
+    rdfs:comment "Source-specific computed molecular descriptors for a compound." .
+
+nl:Publication a owl:Class ;
+    rdfs:label "Publication" ;
+    rdfs:comment "A publication identified by a ChEMBL document record." .
+
+nl:Target a owl:Class ;
+    rdfs:label "Target" ;
+    rdfs:comment "The biological entity assigned as a measurement or assay target." .
+
+nl:Assay a owl:Class ;
+    rdfs:label "Assay" ;
+    rdfs:comment "An assay recorded in ChEMBL." .
+
+nl:Measurement a owl:Class ;
+    rdfs:label "Measurement" ;
+    rdfs:comment "A source activity observation, preserving endpoint, relation and units." ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty nl:measuredTarget ;
+            owl:someValuesFrom nl:Target ] .
+

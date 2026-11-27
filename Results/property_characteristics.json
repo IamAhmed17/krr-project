@@ -1,0 +1,198 @@
+[
+  {
+    "property": "https://w3id.org/neurolead/schema#associatedWithTarget",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#fromDataset",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#hasAssayEvidenceForTarget",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#hasMeasurement",
+    "kind": "ObjectProperty",
+    "characteristics": [
+      "InverseFunctionalProperty",
+      "AsymmetricProperty",
+      "IrreflexiveProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#hasPropertyProfile",
+    "kind": "ObjectProperty",
+    "characteristics": [
+      "FunctionalProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#hasTarget",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#inOrganism",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#measuredInAssay",
+    "kind": "ObjectProperty",
+    "characteristics": [
+      "FunctionalProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#measuredTarget",
+    "kind": "ObjectProperty",
+    "characteristics": [
+      "FunctionalProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#reportedIn",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#supportedByPublication",
+    "kind": "ObjectProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#activityComment",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#alogP",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#assayDescription",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#assayType",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#confidenceScore",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#doi",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#endpoint",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#hba",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#hbd",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#ic50nM",
+    "kind": "DatatypeProperty",
+    "characteristics": [
+      "FunctionalProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#journal",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#molecularWeight",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#pIC50",
+    "kind": "DatatypeProperty",
+    "characteristics": [
+      "FunctionalProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#potentialDuplicate",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#psa",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#smiles",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#sourceClass",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#sourceId",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#sourceRow",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#standardRelation",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#standardUnits",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#standardValue",
+    "kind": "DatatypeProperty",
+    "characteristics": [
+      "FunctionalProperty"
+    ]
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#title",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#validityComment",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  },
+  {
+    "property": "https://w3id.org/neurolead/schema#year",
+    "kind": "DatatypeProperty",
+    "characteristics": []
+  }
+]

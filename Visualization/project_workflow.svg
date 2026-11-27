@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="490" height="430" preserveAspectRatio="xMinYMin meet" viewBox="0 0 490 430" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="490" height="430"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-430)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="354" width="230" height="66" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="56.105000000000004" y="403" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,806) scale(1,-1)">BACE source population</text>
+			<text x="65.2255" y="387" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,774) scale(1,-1)">1,513 compound records</text>
+			<text x="41.6005" y="374" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,748) scale(1,-1)">Activity values + property descriptors</text>
+			<rect x="260" y="354" width="230" height="66" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="318.33" y="403" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,806) scale(1,-1)">ChEMBL BACE1 subset</text>
+			<text x="307.464" y="387" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,774) scale(1,-1)">100 observations / 93 compounds</text>
+			<text x="323.475" y="374" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,748) scale(1,-1)">12 assays / 8 publications</text>
+			<path d="M 115,354 L 115,328 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="115 328, 118 334, 112 334" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<path d="M 375,354 L 375,328 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="375 328, 378 334, 372 334" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<rect x="0" y="270" width="490" height="58" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="167.91" y="311" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,622) scale(1,-1)">Python + RDFLib transformation</text>
+			<text x="129.46699999999998" y="295" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,590) scale(1,-1)">Verify archives; parse values; assign source-specific URIs</text>
+			<text x="134.7005" y="282" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,564) scale(1,-1)">Preserve endpoint, relation, units and missing evidence</text>
+			<rect x="0" y="162" width="230" height="70" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="53.33" y="215" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,430) scale(1,-1)">T-Box: designed ontology</text>
+			<text x="50.47" y="199" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,398) scale(1,-1)">17 classes / 11 object properties</text>
+			<text x="31.209999999999994" y="186" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,372) scale(1,-1)">25 datatype properties / reasoning axioms</text>
+			<rect x="260" y="162" width="230" height="70" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="308.325" y="215" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,430) scale(1,-1)">A-Box: transformed records</text>
+			<text x="314.9745" y="199" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,398) scale(1,-1)">35,719 explicit instance triples</text>
+			<text x="287.4615" y="186" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,372) scale(1,-1)">BACE and ChEMBL identities stay separate</text>
+			<path d="M 375,270 L 375,232 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="375 232, 378 238, 372 238" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="393.48699999999997" y="247" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,494) scale(1,-1)">source conversion</text>
+			<text x="59.47" y="247" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,494) scale(1,-1)">Schema authored in Python</text>
+			<path d="M 115,162 L 115,130 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="115 130, 118 136, 112 136" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<path d="M 375,162 L 375,130 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="375 130, 378 136, 372 136" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<rect x="0" y="75" width="490" height="55" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="151.915" y="113" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,226) scale(1,-1)">Combined explicit graph: 35,963 triples</text>
+			<text x="124.6925" y="97" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,194) scale(1,-1)">explicit_combined.ttl = 244 schema + 35,719 instance triples</text>
+			<path d="M 245,75 L 245,51 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="245 51, 248 57, 242 57" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<rect x="0" y="0" width="490" height="51" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="187.48000000000002" y="34" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,68) scale(1,-1)">Validate, load and query</text>
+			<text x="109.8605" y="18" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,36) scale(1,-1)">SHACL conforms | GraphDB OWL2-RL | 15 matching query outputs</text>
+		</g>
+	</g>
+</svg>

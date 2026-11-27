@@ -1,0 +1,7 @@
+HermiT 1.4.3.456 (installed Protégé plugin)
+FILE: valid_control.owl
+OWL2_DL: true
+CONSISTENT: true
+ASSAYS_SAME_INFERRED: false
+
+STDERR

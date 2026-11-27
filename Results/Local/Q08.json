@@ -1,0 +1,17 @@
+{
+  "results": {
+    "bindings": [
+      {
+        "dataset": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/dataset/bace"
+        }
+      }
+    ]
+  },
+  "head": {
+    "vars": [
+      "dataset"
+    ]
+  }
+}

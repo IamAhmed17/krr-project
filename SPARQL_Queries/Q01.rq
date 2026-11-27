@@ -1,0 +1,13 @@
+# Q01: Which biological target and organism are represented?
+# Lecture slides: 3, 4, 5, 12. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?target ?label ?organism
+WHERE {
+  ?target a nl:ProteinTarget .
+  ?target rdfs:label ?label .
+  ?target nl:inOrganism ?organismEntity .
+  ?organismEntity rdfs:label ?organism .
+}
+ORDER BY ?target

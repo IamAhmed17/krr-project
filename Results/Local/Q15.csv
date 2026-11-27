@@ -1,0 +1,61 @@
+﻿measurement,endpoint,value,relation,units,comment
+https://w3id.org/neurolead/resource/measurement/chembl/100298,Inhibition,30.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/100299,Inhibition,66.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/104243,Inhibition,42.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/104244,Inhibition,20.0,<,%,
+https://w3id.org/neurolead/resource/measurement/chembl/104245,Inhibition,54.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/104246,Inhibition,33.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/265733,Ki,10491.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/270860,Ki,3134.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/272187,Ki,22423.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/275748,Ki,1129.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/281791,Ki,1.6,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/282967,Ki,50.1,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/286491,Ki,61.4,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/286492,Ki,5808.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/292639,Ki,2.5,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/293794,Ki,9.4,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/295171,Ki,5.9,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/295172,Ki,0.32,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/298965,Ki,8.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/35255,k obs / 1,,,,Not Determined
+https://w3id.org/neurolead/resource/measurement/chembl/35269,k obs / 1,,,,Not Active
+https://w3id.org/neurolead/resource/measurement/chembl/38924,k obs / 1,,,,Not Active
+https://w3id.org/neurolead/resource/measurement/chembl/40011,k obs / 1,,,,Not Active
+https://w3id.org/neurolead/resource/measurement/chembl/400255,EC50,10000.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/408831,IC50,100000.0,>,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/416943,EC50,4000.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/428864,IC50,100000.0,>,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/43619,k obs / 1,,,,Not Active
+https://w3id.org/neurolead/resource/measurement/chembl/480239,Ki,10.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/49937,k obs / 1,,,,Not Determined
+https://w3id.org/neurolead/resource/measurement/chembl/49947,k obs / 1,,,,Not Determined
+https://w3id.org/neurolead/resource/measurement/chembl/505282,Ki,68.0,=,nM,
+https://w3id.org/neurolead/resource/measurement/chembl/57423,k obs / 1,,,,Not Active
+https://w3id.org/neurolead/resource/measurement/chembl/69072,k obs / 1,,,,Not Active
+https://w3id.org/neurolead/resource/measurement/chembl/70477,k obs / 1,,,,Not Determined
+https://w3id.org/neurolead/resource/measurement/chembl/72311,Inhibition,47.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/73300,Inhibition,64.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/73301,Inhibition,34.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/74375,Inhibition,20.0,<,%,
+https://w3id.org/neurolead/resource/measurement/chembl/76678,Inhibition,20.0,<,%,
+https://w3id.org/neurolead/resource/measurement/chembl/77711,Inhibition,57.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/78856,Inhibition,90.0,>,%,
+https://w3id.org/neurolead/resource/measurement/chembl/78858,Inhibition,41.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/80011,Inhibition,34.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/80012,Inhibition,60.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/82296,Inhibition,20.0,<,%,
+https://w3id.org/neurolead/resource/measurement/chembl/83280,Inhibition,30.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/85368,Inhibition,36.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/85369,Inhibition,57.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/86239,Inhibition,22.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/88357,Inhibition,20.0,<,%,
+https://w3id.org/neurolead/resource/measurement/chembl/88358,Inhibition,67.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/90243,Inhibition,25.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/90244,Inhibition,78.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/93290,Inhibition,53.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/93291,Inhibition,20.0,<,%,
+https://w3id.org/neurolead/resource/measurement/chembl/95280,Inhibition,26.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/95281,Inhibition,41.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/96297,Inhibition,24.0,=,%,
+https://w3id.org/neurolead/resource/measurement/chembl/98438,Inhibition,56.0,=,%,

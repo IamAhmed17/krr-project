@@ -1,0 +1,12 @@
+# Q11: How many distinct compounds and observations are linked to each assay?
+# Lecture slides: 5, 6, 12, 13. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?assay (COUNT(DISTINCT ?compound) AS ?compounds)
+              (COUNT(DISTINCT ?m) AS ?observations)
+WHERE {
+  ?compound nl:hasMeasurement ?m .
+  ?m nl:measuredInAssay ?assay .
+}
+GROUP BY ?assay
+ORDER BY DESC(?observations) ?assay

@@ -1,0 +1,16 @@
+﻿id,question,category,kg_mapping,reasoning,query
+CQ01,Which biological target and organism are represented?,Basic,ProteinTarget > Target; inOrganism > Organism,None,Q01.rq
+CQ02,"Which BACE compounds have pIC50 >= 6, MW <= 500, ALogP <= 5, HBA <= 10 and HBD <= 5?",Filtering; KG-specific,BACECompound; hasMeasurement/pIC50; hasPropertyProfile and descriptors,BACECompound subclass inference,Q02.rq
+CQ03,Which ChEMBL compounds have exact IC50 <= 1000 nM and which assays and publications support those observations?,Multi-hop; Filtering,Compound > hasMeasurement > IC50Measurement > measuredInAssay > Assay > reportedIn > Publication,Compound superclass typing,Q03.rq
+CQ04,Which compounds have an observation for an assay targeting a human protein?,Multi-hop; Property path,Compound > hasMeasurement > measuredInAssay > hasTarget > inOrganism > Organism,None,Q04.rq
+CQ05,Which publications support each ChEMBL observation through inferred assay provenance?,Multi-hop; Inference,Measurement > supportedByPublication > Publication,OWL chain: measuredInAssay o reportedIn,Q05.rq
+CQ06,How many observations exist per endpoint and source?,Aggregation,Measurement; endpoint; fromDataset,Measurement superclass typing,Q06.rq
+CQ07,Which observations lack assay provenance in the imported graph?,Missing evidence; KG-specific,Measurement; measuredInAssay; fromDataset,Measurement superclass typing; scoped absence,Q07.rq
+CQ08,Which source datasets can be reached from compound BACE_1 through measurements or property profiles?,Property path,(hasMeasurement|hasPropertyProfile)/fromDataset,None,Q08.rq
+CQ09,How many BACE source records are recognized as general compounds only after reasoning?,Inference; Aggregation,BACEActiveLabelCompound > BACECompound > Compound,rdfs:subClassOf,Q09.rq
+CQ10,Which targets are associated with measurements through the broader inferred relationship?,Inference,Measurement > associatedWithTarget > Target,measuredTarget rdfs:subPropertyOf associatedWithTarget,Q10.rq
+CQ11,How many distinct compounds and observations are linked to each assay?,Aggregation; Multi-hop,Compound > hasMeasurement > measuredInAssay > Assay,None,Q11.rq
+CQ12,Which pairs of exact positive IC50 observations for the same compound in the same assay have different values?,Filtering; Evidence audit,Compound > two measurements; same measuredInAssay; ic50nM,"None; different values flag evidence for review, not a proven contradiction",Q12.rq
+CQ13,How do BACE source class labels distribute above and below an illustrative pIC50 cutoff of 6?,Aggregation; Filtering,sourceClass; hasMeasurement/pIC50,None; cutoff is project-defined,Q13.rq
+CQ14,Which compounds link to publications dated 2004 or earlier through measurement and assay evidence?,Multi-hop; Property path,Compound > hasMeasurement > measuredInAssay > reportedIn > Publication > year,None,Q14.rq
+CQ15,"Which ChEMBL observations cannot be used as exact positive IC50 in nM, and what values or comments are available?",Missing evidence; OPTIONAL; KG-specific,Measurement; endpoint; standardValue; standardRelation; standardUnits; activityComment,Measurement superclass typing; scoped absence,Q15.rq

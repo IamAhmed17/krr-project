@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="490" height="405" preserveAspectRatio="xMinYMin meet" viewBox="0 0 490 405" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="490" height="405"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-405)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="98.90899999999999" y="391" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,782) scale(1,-1)">Q03: trace one result through three stored relationships</text>
+			<rect x="0" y="310" width="195" height="58" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="71.115" y="351" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,702) scale(1,-1)">Compound</text>
+			<text x="63.7365" y="335" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,670) scale(1,-1)">CHEMBL290001</text>
+			<text x="214" y="346" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,692) scale(1,-1)">Source: ChEMBL</text>
+			<text x="214" y="331" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,662) scale(1,-1)">Source-specific compound identity</text>
+			<rect x="0" y="217" width="195" height="58" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="65.27000000000001" y="258" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,516) scale(1,-1)">Measurement</text>
+			<text x="82.488" y="242" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,484) scale(1,-1)">413277</text>
+			<text x="214" y="253" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,506) scale(1,-1)">IC50 = 2 nM</text>
+			<text x="214" y="238" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,476) scale(1,-1)">Exact positive value; passes &lt;= 1,000 nM</text>
+			<rect x="0" y="124" width="195" height="58" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="82.77" y="165" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,330) scale(1,-1)">Assay</text>
+			<text x="63.7365" y="149" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,298) scale(1,-1)">CHEMBL653332</text>
+			<text x="214" y="160" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,320) scale(1,-1)">Shared assay identifier</text>
+			<text x="214" y="145" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,290) scale(1,-1)">Connects the observation to its source</text>
+			<rect x="0" y="31" width="195" height="58" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="70.55" y="72" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,144) scale(1,-1)">Publication</text>
+			<text x="61.2345" y="56" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,112) scale(1,-1)">CHEMBL1144938</text>
+			<text x="214" y="67" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,134) scale(1,-1)">DOI: 10.1021/jm030247h</text>
+			<text x="214" y="52" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,104) scale(1,-1)">Publication metadata from ChEMBL</text>
+			<path d="M 97,310 L 97,275 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="97 275, 100 281, 94 281" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="113" y="290" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,580) scale(1,-1)">1  hasMeasurement</text>
+			<path d="M 97,217 L 97,182 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="97 182, 100 188, 94 188" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="113" y="197" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,394) scale(1,-1)">2  measuredInAssay</text>
+			<path d="M 97,124 L 97,89 Z" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1.1;"/>
+			<polygon points="97 89, 100 95, 94 95" style="stroke: rgb(0%,0%,0%); stroke-linecap: butt; stroke-width: 1; fill: rgb(0%,0%,0%); fill-rule: evenodd;"/>
+			<text x="113" y="104" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,208) scale(1,-1)">3  reportedIn</text>
+			<text x="90.434" y="8" style="font-family: Helvetica; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,16) scale(1,-1)">One result row carries the compound, observation, assay and publication IDs.</text>
+		</g>
+	</g>
+</svg>

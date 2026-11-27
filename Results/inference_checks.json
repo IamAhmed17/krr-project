@@ -1,0 +1,89 @@
+[
+  {
+    "name": "Subclass inheritance",
+    "triple": [
+      "https://w3id.org/neurolead/resource/compound/bace/BACE_1",
+      "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+      "https://w3id.org/neurolead/schema#Compound"
+    ],
+    "explicit_facts": [
+      [
+        "https://w3id.org/neurolead/resource/compound/bace/BACE_1",
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+        "https://w3id.org/neurolead/schema#BACEActiveLabelCompound"
+      ]
+    ],
+    "rule": "BACEActiveLabelCompound subClassOf BACECompound; BACECompound subClassOf Compound",
+    "before": false,
+    "after": true
+  },
+  {
+    "name": "Subproperty inference",
+    "triple": [
+      "https://w3id.org/neurolead/resource/measurement/chembl/35255",
+      "https://w3id.org/neurolead/schema#associatedWithTarget",
+      "https://w3id.org/neurolead/resource/target/CHEMBL4822"
+    ],
+    "explicit_facts": [
+      [
+        "https://w3id.org/neurolead/resource/measurement/chembl/35255",
+        "https://w3id.org/neurolead/schema#measuredTarget",
+        "https://w3id.org/neurolead/resource/target/CHEMBL4822"
+      ]
+    ],
+    "rule": "measuredTarget subPropertyOf associatedWithTarget",
+    "before": false,
+    "after": true
+  },
+  {
+    "name": "Publication provenance chain",
+    "triple": [
+      "https://w3id.org/neurolead/resource/measurement/chembl/35255",
+      "https://w3id.org/neurolead/schema#supportedByPublication",
+      "https://w3id.org/neurolead/resource/publication/CHEMBL1149106"
+    ],
+    "explicit_facts": [
+      [
+        "https://w3id.org/neurolead/resource/measurement/chembl/35255",
+        "https://w3id.org/neurolead/schema#measuredInAssay",
+        "https://w3id.org/neurolead/resource/assay/CHEMBL653504"
+      ],
+      [
+        "https://w3id.org/neurolead/resource/assay/CHEMBL653504",
+        "https://w3id.org/neurolead/schema#reportedIn",
+        "https://w3id.org/neurolead/resource/publication/CHEMBL1149106"
+      ]
+    ],
+    "rule": "supportedByPublication propertyChainAxiom (measuredInAssay reportedIn)",
+    "before": false,
+    "after": true
+  },
+  {
+    "name": "Compound target evidence chain",
+    "triple": [
+      "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL39451",
+      "https://w3id.org/neurolead/schema#hasAssayEvidenceForTarget",
+      "https://w3id.org/neurolead/resource/target/CHEMBL4822"
+    ],
+    "explicit_facts": [
+      [
+        "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL39451",
+        "https://w3id.org/neurolead/schema#hasMeasurement",
+        "https://w3id.org/neurolead/resource/measurement/chembl/35255"
+      ],
+      [
+        "https://w3id.org/neurolead/resource/measurement/chembl/35255",
+        "https://w3id.org/neurolead/schema#measuredInAssay",
+        "https://w3id.org/neurolead/resource/assay/CHEMBL653504"
+      ],
+      [
+        "https://w3id.org/neurolead/resource/assay/CHEMBL653504",
+        "https://w3id.org/neurolead/schema#hasTarget",
+        "https://w3id.org/neurolead/resource/target/CHEMBL4822"
+      ]
+    ],
+    "rule": "hasAssayEvidenceForTarget propertyChainAxiom (hasMeasurement measuredInAssay hasTarget)",
+    "before": false,
+    "after": true
+  }
+]

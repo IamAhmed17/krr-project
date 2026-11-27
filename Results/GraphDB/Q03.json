@@ -1,0 +1,799 @@
+{
+  "head": {
+    "vars": [
+      "compound",
+      "measurement",
+      "nM",
+      "assay",
+      "publication",
+      "doi"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL290001"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/413277"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL78946"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/391560"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL143239"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/400254"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "20.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL332948"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/402256"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "21.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2004.04.068"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL2370886"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/408358"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "30.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL1790644"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/497258"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "35.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL316181"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/479513"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "37.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL432560"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/478268"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "45.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL332260"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/405238"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "50.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2004.04.068"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL84249"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/492737"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "60.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL433329"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/484505"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "67.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL81671"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/496158"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "82.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL82504"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/509496"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "100.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL143687"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/416942"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "120.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL312058"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/496162"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "130.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL280244"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/508332"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "176.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL138386"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/475828"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "190.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL84022"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/484502"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "220.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL82102"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/491616"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "230.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL51386"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/402257"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "300.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2004.04.068"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL51386"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/415726"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "300.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL142715"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/408359"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "350.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1144938"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1021/jm030247h"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL33724"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/499669"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "350.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL82352"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/508329"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "350.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL406146"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/78857"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "413.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653511"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1136466"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.053"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL324109"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/391983"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "460.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2004.04.068"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL84834"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/503484"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "550.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1146699"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2003.09.085"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL309438"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/423880"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "650.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2004.04.068"
+        }
+      },
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL332260"
+        },
+        "measurement": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/406414"
+        },
+        "nM": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "670.0"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "publication": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464"
+        },
+        "doi": {
+          "type": "literal",
+          "value": "10.1016/j.bmcl.2004.04.068"
+        }
+      }
+    ]
+  }
+}

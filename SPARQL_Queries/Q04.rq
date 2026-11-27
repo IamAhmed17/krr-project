@@ -1,0 +1,11 @@
+# Q04: Which compounds have an observation for an assay targeting a human protein?
+# Lecture slides: 6, 7, 12, 15, 32. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT DISTINCT ?compound ?target ?organism
+WHERE {
+  ?compound nl:hasMeasurement/nl:measuredInAssay/nl:hasTarget ?target .
+  ?target nl:inOrganism ?organism .
+  FILTER(?organism = <https://w3id.org/neurolead/resource/organism/9606>)
+}
+ORDER BY ?compound

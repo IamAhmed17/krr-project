@@ -1,0 +1,44 @@
+{
+  "head": {
+    "vars": [
+      "compound",
+      "assay",
+      "m1",
+      "m2",
+      "low",
+      "high"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "compound": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL332260"
+        },
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "m1": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/405238"
+        },
+        "m2": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/measurement/chembl/406414"
+        },
+        "low": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "50.0"
+        },
+        "high": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "670.0"
+        }
+      }
+    ]
+  }
+}

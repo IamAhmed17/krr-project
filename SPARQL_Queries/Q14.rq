@@ -1,0 +1,11 @@
+# Q14: Which compounds link to publications dated 2004 or earlier through measurement and assay evidence?
+# Lecture slides: 6, 7, 12, 15, 32. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT DISTINCT ?compound ?publication ?year
+WHERE {
+  ?compound nl:hasMeasurement/nl:measuredInAssay/nl:reportedIn ?publication .
+  ?publication nl:year ?year .
+  FILTER(?year <= 2004)
+}
+ORDER BY ?year ?compound ?publication

@@ -1,0 +1,7 @@
+HermiT 1.4.3.456 (installed Protégé plugin)
+FILE: explicit_combined.ttl
+OWL2_DL: true
+CONSISTENT: true
+PUBLICATION_CHAIN_ENTAILED: true
+
+STDERR

@@ -1,0 +1,18 @@
+{
+  "results": {
+    "bindings": [
+      {
+        "count": {
+          "type": "literal",
+          "value": "1513",
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer"
+        }
+      }
+    ]
+  },
+  "head": {
+    "vars": [
+      "count"
+    ]
+  }
+}

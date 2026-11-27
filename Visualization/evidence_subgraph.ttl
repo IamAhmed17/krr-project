@@ -1,0 +1,29 @@
+@prefix nl: <https://w3id.org/neurolead/schema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://w3id.org/neurolead/resource/compound/chembl/CHEMBL39451> a nl:ChEMBLCompound ;
+    rdfs:label "CHEMBL39451" ;
+    nl:hasMeasurement <https://w3id.org/neurolead/resource/measurement/chembl/35255> ;
+    nl:hasPropertyProfile <https://w3id.org/neurolead/resource/profile/chembl/CHEMBL39451> .
+
+<https://w3id.org/neurolead/resource/assay/CHEMBL653504> a nl:BindingAssay ;
+    rdfs:label "CHEMBL653504" ;
+    nl:hasTarget <https://w3id.org/neurolead/resource/target/CHEMBL4822> ;
+    nl:reportedIn <https://w3id.org/neurolead/resource/publication/CHEMBL1149106> .
+
+<https://w3id.org/neurolead/resource/measurement/chembl/35255> a nl:Measurement ;
+    nl:measuredInAssay <https://w3id.org/neurolead/resource/assay/CHEMBL653504> ;
+    nl:measuredTarget <https://w3id.org/neurolead/resource/target/CHEMBL4822> .
+
+<https://w3id.org/neurolead/resource/organism/9606> a nl:Organism ;
+    rdfs:label "Homo sapiens" .
+
+<https://w3id.org/neurolead/resource/profile/chembl/CHEMBL39451> a nl:MolecularPropertyProfile .
+
+<https://w3id.org/neurolead/resource/publication/CHEMBL1149106> a nl:Publication ;
+    rdfs:label "CHEMBL1149106" .
+
+<https://w3id.org/neurolead/resource/target/CHEMBL4822> a nl:ProteinTarget ;
+    rdfs:label "Human beta-secretase 1 BACE1" ;
+    nl:inOrganism <https://w3id.org/neurolead/resource/organism/9606> .
+

@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rdf:RDF
+   xmlns:dct="http://purl.org/dc/terms/"
+   xmlns:nl="https://w3id.org/neurolead/schema#"
+   xmlns:owl="http://www.w3.org/2002/07/owl#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#standardUnits">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>standardUnits</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#journal">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Publication"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>journal</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#sourceClass">
+    <rdfs:label>sourceClass</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#BACECompound"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#alogP">
+    <rdfs:label>alogP</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#MolecularPropertyProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#sourceRow">
+    <rdfs:label>sourceRow</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#BACECompound"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#hasTarget">
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+    <rdfs:label>hasTarget</rdfs:label>
+    <rdfs:comment>Target assigned to an assay.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#smiles">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Compound"/>
+    <rdfs:label>smiles</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#validityComment">
+    <rdfs:label>validityComment</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#hbd">
+    <rdfs:label>hbd</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#MolecularPropertyProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#reportedIn">
+    <rdfs:comment>Publication reporting an assay.</rdfs:comment>
+    <rdfs:label>reportedIn</rdfs:label>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Publication"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#inOrganism">
+    <rdfs:label>inOrganism</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Organism"/>
+    <rdfs:comment>Organism of a target.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#BACEActiveLabelCompound">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#BACECompound"/>
+    <rdfs:label>BACEActiveLabelCompound</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A BACE record with source Class equal to 1; not a clinical efficacy claim.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#measuredInAssay">
+    <rdfs:label>measuredInAssay</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>Assay in which an observation was recorded.</rdfs:comment>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#BACECompound">
+    <rdfs:label>BACECompound</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A compound record in the MoleculeNet BACE CSV.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Compound"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#KiMeasurement">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdfs:comment>An observation whose source endpoint is Ki.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>KiMeasurement</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#standardValue">
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label>standardValue</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#year">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>year</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Publication"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#ChemicalEntity">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A chemical entity represented by a source record.</rdfs:comment>
+    <rdfs:label>ChemicalEntity</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#pIC50">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>pIC50</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#hasMeasurement">
+    <rdfs:comment>Links a compound to an activity observation.</rdfs:comment>
+    <rdfs:label>hasMeasurement</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AsymmetricProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#IrreflexiveProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Compound"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#hasAssayEvidenceForTarget">
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Compound"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <owl:propertyChainAxiom rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b1"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+    <rdfs:label>hasAssayEvidenceForTarget</rdfs:label>
+    <rdfs:comment>Inferred from compound to measurement to assay to target.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#hba">
+    <rdfs:label>hba</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#MolecularPropertyProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#assayType">
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>assayType</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Target">
+    <rdfs:label>Target</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>The biological entity assigned as a measurement or assay target.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#sourceId">
+    <rdfs:label>sourceId</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Measurement">
+    <rdfs:subClassOf rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b6"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Measurement</rdfs:label>
+    <rdfs:comment>A source activity observation, preserving endpoint, relation and units.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#potentialDuplicate">
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>potentialDuplicate</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#measuredTarget">
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:comment>Target assigned to this observation by its source.</rdfs:comment>
+    <rdfs:subPropertyOf rdf:resource="https://w3id.org/neurolead/schema#associatedWithTarget"/>
+    <rdfs:label>measuredTarget</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b1">
+    <rdf:rest rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b2"/>
+    <rdf:first rdf:resource="https://w3id.org/neurolead/schema#hasMeasurement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#supportedByPublication">
+    <rdfs:comment>Inferred through measuredInAssay followed by reportedIn.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Publication"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <owl:propertyChainAxiom rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b4"/>
+    <rdfs:label>supportedByPublication</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b5">
+    <rdf:first rdf:resource="https://w3id.org/neurolead/schema#reportedIn"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#doi">
+    <rdfs:label>doi</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Publication"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#endpoint">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>endpoint</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Organism">
+    <rdfs:comment>A biological organism associated with a target.</rdfs:comment>
+    <rdfs:label>Organism</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b6">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Restriction"/>
+    <owl:someValuesFrom rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+    <owl:onProperty rdf:resource="https://w3id.org/neurolead/schema#measuredTarget"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#ChEMBLCompound">
+    <rdfs:label>ChEMBLCompound</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Compound"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A compound record identified by ChEMBL.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#IC50Measurement">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>An observation whose source endpoint is IC50.</rdfs:comment>
+    <rdfs:label>IC50Measurement</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/test#TargetA">
+    <rdf:type rdf:resource="https://w3id.org/neurolead/schema#ProteinTarget"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#ic50nM">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#IC50Measurement"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:label>ic50nM</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#associatedWithTarget">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+    <rdfs:label>associatedWithTarget</rdfs:label>
+    <rdfs:comment>General association inferred from measuredTarget.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/test#AssayA">
+    <owl:differentFrom rdf:resource="https://w3id.org/neurolead/test#AssayB"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Compound">
+    <rdfs:comment>A compound record; separate source identifiers do not assert identity.</rdfs:comment>
+    <owl:disjointWith rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdfs:label>Compound</rdfs:label>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#ChemicalEntity"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/test#Observation">
+    <rdf:type rdf:resource="https://w3id.org/neurolead/schema#IC50Measurement"/>
+    <nl:measuredTarget rdf:resource="https://w3id.org/neurolead/test#TargetA"/>
+    <nl:measuredInAssay rdf:resource="https://w3id.org/neurolead/test#AssayA"/>
+    <nl:measuredInAssay rdf:resource="https://w3id.org/neurolead/test#AssayB"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#MolecularPropertyProfile">
+    <rdfs:comment>Source-specific computed molecular descriptors for a compound.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>MolecularPropertyProfile</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#molecularWeight">
+    <rdfs:label>molecularWeight</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#MolecularPropertyProfile"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/tests/wrong_two_distinct_assays">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Ontology"/>
+    <dct:title>Synthetic reasoner test: wrong_two_distinct_assays</dct:title>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#ProteinTarget">
+    <rdfs:label>ProteinTarget</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>A protein target.</rdfs:comment>
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Target"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#assayDescription">
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:label>assayDescription</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#psa">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>psa</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#MolecularPropertyProfile"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#standardRelation">
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:label>standardRelation</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#activityComment">
+    <rdfs:label>activityComment</rdfs:label>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Measurement"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Assay">
+    <rdfs:label>Assay</rdfs:label>
+    <rdfs:comment>An assay recorded in ChEMBL.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#fromDataset">
+    <rdfs:comment>Source membership of a record.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#Dataset"/>
+    <rdfs:label>fromDataset</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#hasPropertyProfile">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#ObjectProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Compound"/>
+    <rdfs:label>hasPropertyProfile</rdfs:label>
+    <rdfs:range rdf:resource="https://w3id.org/neurolead/schema#MolecularPropertyProfile"/>
+    <rdfs:comment>Links source molecular descriptors.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#FunctionalAssay">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+    <rdfs:label>FunctionalAssay</rdfs:label>
+    <rdfs:comment>A source assay with assay_type F.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Publication">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>Publication</rdfs:label>
+    <rdfs:comment>A publication identified by a ChEMBL document record.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#title">
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Publication"/>
+    <rdfs:label>title</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#confidenceScore">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#DatatypeProperty"/>
+    <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    <rdfs:label>confidenceScore</rdfs:label>
+    <rdfs:domain rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#BindingAssay">
+    <rdfs:subClassOf rdf:resource="https://w3id.org/neurolead/schema#Assay"/>
+    <rdfs:comment>A source assay with assay_type B.</rdfs:comment>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:label>BindingAssay</rdfs:label>
+  </rdf:Description>
+  <rdf:Description rdf:about="https://w3id.org/neurolead/schema#Dataset">
+    <rdfs:label>Dataset</rdfs:label>
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#Class"/>
+    <rdfs:comment>An archived source dataset or API subset.</rdfs:comment>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b3">
+    <rdf:first rdf:resource="https://w3id.org/neurolead/schema#hasTarget"/>
+    <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+  </rdf:Description>
+  <rdf:Description rdf:about="http://purl.org/dc/terms/title">
+    <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AnnotationProperty"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b4">
+    <rdf:first rdf:resource="https://w3id.org/neurolead/schema#measuredInAssay"/>
+    <rdf:rest rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b5"/>
+  </rdf:Description>
+  <rdf:Description rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b2">
+    <rdf:rest rdf:nodeID="nd6ea384b296741f6ba35b42b34582401b3"/>
+    <rdf:first rdf:resource="https://w3id.org/neurolead/schema#measuredInAssay"/>
+  </rdf:Description>
+</rdf:RDF>

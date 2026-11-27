@@ -1,0 +1,15 @@
+.venv/
+.runtime/
+.qa/
+__pycache__/
+*.pyc
+AI3001_Iteration1_*.zip
+config.toml
+.env
+.env.*
+!.env.example
+*.part
+Tests/__pycache__/
+App/__pycache__/
+AI3001_Iteration1_*/
+/*.docx

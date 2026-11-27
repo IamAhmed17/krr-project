@@ -1,0 +1,23 @@
+{
+  "head": {
+    "vars": [
+      "target",
+      "count"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "target": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/target/CHEMBL4822"
+        },
+        "count": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1613"
+        }
+      }
+    ]
+  }
+}

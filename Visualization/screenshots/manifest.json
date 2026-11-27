@@ -1,0 +1,30 @@
+[
+  {
+    "file": "Visualization/screenshots/original/measurement_count.png",
+    "sha256": "fde5a0c9216a496c63a30f6bd189b459ef8cf83917594ee9bbee1b09dee98068"
+  },
+  {
+    "file": "Visualization/screenshots/original/successful_import.png",
+    "sha256": "8dea328a8df796ceb98adc27125d8af6aefd3253678a489ec7426ea380a76b65"
+  },
+  {
+    "file": "Visualization/screenshots/original/repository_running.png",
+    "sha256": "8a90ab331f776a8ad7ae87db766a9c9a8cb77d00e737bb6caf32c5f73becb7a3"
+  },
+  {
+    "file": "Visualization/screenshots/original/ontology_annotations.png",
+    "sha256": "601291a41340098bfdd930487968e2fced6c9c9c19724ed95cba49f117f88165"
+  },
+  {
+    "file": "Visualization/screenshots/original/datatype_properties.png",
+    "sha256": "8bd008a6333249f42837c316744658773c3754c641d8ca2e275922ef1e26b842"
+  },
+  {
+    "file": "Visualization/screenshots/original/assay_type_domain_range.png",
+    "sha256": "52a62b7ad218afb4bc176481a6b27baa7652b44ad041ade5efe512d79327fdb5"
+  },
+  {
+    "file": "Visualization/screenshots/original/class_hierarchy.png",
+    "sha256": "1ba6c68d9bd4818ca285c33b9ac6308ac116d1ccc8a1419bfd7d1573ec2687fc"
+  }
+]

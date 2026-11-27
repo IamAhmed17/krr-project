@@ -1,0 +1,15 @@
+# Q12: Which pairs of exact positive IC50 observations for the same compound in the same assay have different values?
+# Lecture slides: 5, 7, 12. See Report/query_lecture_alignment.md.
+PREFIX nl: <https://w3id.org/neurolead/schema#>
+
+SELECT ?compound ?assay ?m1 ?m2 ?low ?high
+WHERE {
+  ?compound nl:hasMeasurement ?m1 .
+  ?compound nl:hasMeasurement ?m2 .
+  ?m1 nl:measuredInAssay ?assay .
+  ?m1 nl:ic50nM ?low .
+  ?m2 nl:measuredInAssay ?assay .
+  ?m2 nl:ic50nM ?high .
+  FILTER(?high > ?low && ?low > 0)
+}
+ORDER BY ?compound ?assay ?low ?high

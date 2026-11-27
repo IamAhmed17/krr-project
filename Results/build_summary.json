@@ -1,0 +1,21 @@
+{
+  "team": "krr-42-neurolead",
+  "bace_records": 1513,
+  "chembl_activities": 100,
+  "chembl_compounds": 93,
+  "assays": 12,
+  "publications": 8,
+  "classes": 17,
+  "object_properties": 11,
+  "datatype_properties": 25,
+  "schema_triples": 244,
+  "instance_triples": 35719,
+  "explicit_combined_triples": 35963,
+  "inferred_triples_including_schema_closure": 39901,
+  "reasoned_combined_triples": 75864,
+  "shacl_conforms": true,
+  "queries": 15,
+  "inference_examples": 4,
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26200-SP0"
+}

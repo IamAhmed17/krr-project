@@ -1,0 +1,272 @@
+{
+  "lecture_file": "SPARQL_KRR_Lecture (2) (2).pptx",
+  "lecture_sha256": "6f8c702ad47d4d213ab48f314ce842bab646ad6cb31d8e3bcfbdec84aa5b66ff",
+  "slide_count": 39,
+  "local_execution": [
+    {
+      "query": "Q01",
+      "rows": 1,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q02",
+      "rows": 484,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q03",
+      "rows": 29,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q04",
+      "rows": 93,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q05",
+      "rows": 100,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q06",
+      "rows": 6,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q07",
+      "rows": 1513,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q08",
+      "rows": 1,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q09",
+      "rows": 1,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q10",
+      "rows": 1,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q11",
+      "rows": 12,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q12",
+      "rows": 1,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q13",
+      "rows": 4,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q14",
+      "rows": 95,
+      "same_answers_as_before": true
+    },
+    {
+      "query": "Q15",
+      "rows": 60,
+      "same_answers_as_before": true
+    }
+  ],
+  "zip_sha256_before": "be2904cfe32e5229efddec5967beb4d314d74b11dbb99469de1cd287afe8f92d",
+  "zip_sha256_after": "be2904cfe32e5229efddec5967beb4d314d74b11dbb99469de1cd287afe8f92d",
+  "graphdb_execution": [
+    {
+      "query": "Q01",
+      "rows": 1,
+      "matches_local": true,
+      "query_sha256": "c90d97908e24cccd75fd0a7a9092ce4530de91461acb255370c60317a8046965",
+      "lecture_slides": [
+        3,
+        4,
+        5,
+        12
+      ]
+    },
+    {
+      "query": "Q02",
+      "rows": 484,
+      "matches_local": true,
+      "query_sha256": "fe044577f53fc0037865283a14dfc88a0365e1fce1d14b53f42e2f92d5ec48d5",
+      "lecture_slides": [
+        4,
+        5,
+        7,
+        12,
+        25
+      ]
+    },
+    {
+      "query": "Q03",
+      "rows": 29,
+      "matches_local": true,
+      "query_sha256": "80999b9096db5de2d6ee65f116619bf3b9831844513beaae9114087867e5024a",
+      "lecture_slides": [
+        5,
+        7,
+        9,
+        12,
+        25
+      ]
+    },
+    {
+      "query": "Q04",
+      "rows": 93,
+      "matches_local": true,
+      "query_sha256": "8df80108a13572fad99d98ccc45cd5e478e27e7d6b2c040d3945d1627ebd91d8",
+      "lecture_slides": [
+        6,
+        7,
+        12,
+        15,
+        32
+      ]
+    },
+    {
+      "query": "Q05",
+      "rows": 100,
+      "matches_local": true,
+      "query_sha256": "d199c94a3d68b9571ebfb47e7ccf0c01a1b80acab5408e028c3d55b827498125",
+      "lecture_slides": [
+        2,
+        4,
+        9,
+        12
+      ]
+    },
+    {
+      "query": "Q06",
+      "rows": 6,
+      "matches_local": true,
+      "query_sha256": "de6ad0be8209328124ccd30e42dd297382eaa6eadcd393ca7152fa70bd1a794d",
+      "lecture_slides": [
+        4,
+        12,
+        13,
+        26
+      ]
+    },
+    {
+      "query": "Q07",
+      "rows": 1513,
+      "matches_local": true,
+      "query_sha256": "a54a556c43f1b231be60ad5400242f0c3eb4462d8da7b452941bbd12a40ca7e1",
+      "lecture_slides": [
+        4,
+        12,
+        16
+      ]
+    },
+    {
+      "query": "Q08",
+      "rows": 1,
+      "matches_local": true,
+      "query_sha256": "d06b26cf01ada79ae10e81f500acd43cdaa030767c87a5f1d9a90df2aa4e14d5",
+      "lecture_slides": [
+        6,
+        12,
+        15,
+        32,
+        34
+      ]
+    },
+    {
+      "query": "Q09",
+      "rows": 1,
+      "matches_local": true,
+      "query_sha256": "e85ec38e06897c77ba6668cec6a5868012f4276331338d9347b69c39cdddc6e7",
+      "lecture_slides": [
+        2,
+        4,
+        6,
+        13
+      ]
+    },
+    {
+      "query": "Q10",
+      "rows": 1,
+      "matches_local": true,
+      "query_sha256": "175ef4c9beef54a30039a339f26959683ef5f1f9ea9d64655ce83a5451a6fced",
+      "lecture_slides": [
+        2,
+        4,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "query": "Q11",
+      "rows": 12,
+      "matches_local": true,
+      "query_sha256": "be8fa7ae6bc6f2ff435e0f18721e093e5401e3d1dbbe257239107d5168928272",
+      "lecture_slides": [
+        5,
+        6,
+        12,
+        13
+      ]
+    },
+    {
+      "query": "Q12",
+      "rows": 1,
+      "matches_local": true,
+      "query_sha256": "dad6e45233543bec1cc4a2ab3437063e267ad3a935ea2930738458138f223e32",
+      "lecture_slides": [
+        5,
+        7,
+        12
+      ]
+    },
+    {
+      "query": "Q13",
+      "rows": 4,
+      "matches_local": true,
+      "query_sha256": "58472987e06e4291fa6c97aa809dbd848670247a459bc6c7b87231d32b50d21d",
+      "lecture_slides": [
+        7,
+        11,
+        12,
+        13,
+        32
+      ]
+    },
+    {
+      "query": "Q14",
+      "rows": 95,
+      "matches_local": true,
+      "query_sha256": "d358c636bdd77a6130fd6dd9793259c59f7ff37aa208d35ca3bf9f05d5fc62cb",
+      "lecture_slides": [
+        6,
+        7,
+        12,
+        15,
+        32
+      ]
+    },
+    {
+      "query": "Q15",
+      "rows": 60,
+      "matches_local": true,
+      "query_sha256": "f0543161c37561a7bc3bf18a9de846751ac56a6ca47ecb2f98a969d2cdef17ed",
+      "lecture_slides": [
+        4,
+        9,
+        12,
+        16
+      ]
+    }
+  ],
+  "q12_independent_raw_comparison_passed": true
+}

@@ -1,0 +1,205 @@
+{
+  "head": {
+    "vars": [
+      "assay",
+      "compounds",
+      "observations"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653513"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "31"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "31"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653509"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "20"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "20"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653512"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "12"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "13"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL655069"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "13"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "13"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653332"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "7"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653506"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "6"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "6"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653503"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "3"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653331"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653499"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "2"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653504"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653510"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      },
+      {
+        "assay": {
+          "type": "uri",
+          "value": "https://w3id.org/neurolead/resource/assay/CHEMBL653511"
+        },
+        "compounds": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        },
+        "observations": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#integer",
+          "type": "literal",
+          "value": "1"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+HermiT 1.4.3.456 (installed Protégé plugin)
+FILE: wrong_self_measurement.owl
+OWL2_DL: true
+CONSISTENT: false
+
+STDERR
