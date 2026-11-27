@@ -244,6 +244,8 @@ class Retriever:
                     'rows': [], 'paths': [], 'evidence': [], 'context': 'INSUFFICIENT EVIDENCE: ' + plan['reason'], 'sparql': '', 'total_rows': 0, 'retrieval_ms': round((time.perf_counter() - start) * 1000)}
         params = self.numeric_parameters(question)
         query = self.query_for(plan, params)
+        if plan['method'] not in ['competency-question match', 'query identifier']:
+            query = '# Live parameterized retrieval; base operation: ' + TITLES.get(plan['cq'], 'Entity lookup') + '\n' + '\n'.join(line for line in query.splitlines() if not line.lstrip().startswith('#'))
         rows = self.kg.query(query)
         i = plan['cq']
         paths = self.traces(i, rows)

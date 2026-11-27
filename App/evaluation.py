@@ -143,7 +143,7 @@ class Evaluator:
                 writer.writeheader()
                 for x in items:
                     yn = lambda value: 'Yes' if value else 'No'
-                    writer.writerow(dict(zip(fields, [x['cq'] + ': ' + x['question'], json.dumps(x['expected_answer'], ensure_ascii=False),
+                    writer.writerow(dict(zip(fields, [x['cq'] + ': ' + x['question'], ' '.join(x['retrieval'].get('readable_facts', [json.dumps(x['expected_answer'], ensure_ascii=False)])),
                                                        x['llm_only']['answer'], x['kg_grounded']['answer'],
                                                        yn(x['assessment_a']['correct']) + ' / ' + yn(x['assessment_b']['correct']),
                                                        yn(x['assessment_a']['evidence_available']) + ' / ' + yn(x['assessment_b']['evidence_available'])])))

@@ -11,6 +11,7 @@ from unittest.mock import patch
 import httpx
 from rdflib import URIRef
 from App.config import ROOT
+from App.config import Settings
 from App.graph import KnowledgeGraph, N, E
 from App.retrieval import Retriever
 from App.llm import LLM
@@ -125,11 +126,30 @@ class GraphBehavior(unittest.TestCase):
         payload = {'choices': [{'message': {'content': json.dumps({'answer': 'CHEMBL999999999 [E99]', 'evidence_ids': ['E99']})}, 'finish_reason': 'stop'}]}
         response = httpx.Response(200, json=payload, request=httpx.Request('POST', 'http://test/chat'))
         with patch('App.llm.httpx.post', return_value=response):
-            result = LLM().generate('Test citation validation', retrieval)
+            result = LLM(Settings()).generate('Test citation validation', retrieval)
         self.assertEqual(result['evidence_ids'], [])
         self.assertEqual(result['invalid_evidence_ids'], ['E99'])
         self.assertEqual(result['unsupported_entities'], ['CHEMBL999999999'])
         self.assertTrue(result['warnings'])
+
+    def test_openrouter_uses_a_strict_schema_and_does_not_record_credentials(self):
+        retrieval = self.r.retrieve(self.r.cqs[1]['question'])
+        payload = {'model': 'example/model', 'provider': 'Test provider', 'choices': [{'message': {'content': json.dumps({'answer': 'Human BACE1 in Homo sapiens [E1]', 'evidence_ids': ['E1']})}, 'finish_reason': 'stop'}]}
+        response = httpx.Response(200, json=payload, request=httpx.Request('POST', 'https://openrouter.ai/api/v1/chat/completions'))
+        settings = Settings(llm_url='https://openrouter.ai/api/v1', model='example/model:free', api_key_env='UNIT_API_KEY')
+        with patch.dict('os.environ', {'UNIT_API_KEY': 'unit-test-token'}), patch('App.llm.httpx.post', return_value=response) as post:
+            result = LLM(settings).generate(retrieval['question'], retrieval)
+        sent = post.call_args.kwargs['json']
+        self.assertEqual(sent['response_format']['type'], 'json_schema')
+        self.assertTrue(sent['response_format']['json_schema']['strict'])
+        self.assertEqual(sent['provider']['max_price'], {'prompt': 0, 'completion': 0})
+        self.assertNotIn('unit-test-token', json.dumps(result))
+
+    def test_encrypted_key_is_not_sent_to_a_lookalike_host(self):
+        settings = Settings(llm_url='https://openrouter.ai.example.invalid/v1', api_key_env='UNSET_TEST_KEY')
+        with patch.dict('os.environ', {'UNSET_TEST_KEY': ''}), patch('App.secrets.openrouter_key', return_value='unit-test-token') as secret:
+            self.assertEqual(LLM(settings).headers(), {})
+            secret.assert_not_called()
 
 
 class APIBehavior(unittest.TestCase):

@@ -79,6 +79,8 @@ class LLM:
     def generate(self, question, retrieval=None):
         grounded = retrieval is not None
         system = SYSTEM + ('\n' + GROUNDING if grounded else '')
+        if grounded and not retrieval['evidence']:
+            system += '\nNo evidence IDs are available for this question. Do not include any [E1], [E2] or other citation markers. Explain the graph limitation without asserting new facts about the entity named in the question.'
         user = question
         if grounded:
             user += '\n\nGRAPH CONTEXT:\n' + retrieval['context']
@@ -151,7 +153,7 @@ class LLM:
         valid = sorted(cited & allowed)
         context = retrieval['context'] if grounded else ''
         entities = set(re.findall(r'CHEMBL\d+|BACE_\d+', answer, re.I))
-        unsupported_entities = sorted(x for x in entities if grounded and x.lower() not in context.lower())
+        unsupported_entities = sorted(x for x in entities if grounded and x.lower() not in (context + ' ' + question).lower())
         warnings = []
         if invalid:
             warnings.append('The model cited an evidence ID that was not retrieved.')

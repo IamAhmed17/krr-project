@@ -1,0 +1,206 @@
+{
+  "method": "Relation-constrained breadth-first traversal over explicit edges",
+  "checks": [
+    {
+      "query": "Q03",
+      "hops": 3,
+      "path_answers": 29,
+      "reference_answers": 29,
+      "passed": true
+    },
+    {
+      "query": "Q04",
+      "hops": 4,
+      "path_answers": 93,
+      "reference_answers": 93,
+      "passed": true
+    },
+    {
+      "query": "Q05",
+      "hops": 2,
+      "path_answers": 100,
+      "reference_answers": 100,
+      "passed": true
+    },
+    {
+      "query": "Q14",
+      "hops": 3,
+      "path_answers": 95,
+      "reference_answers": 95,
+      "passed": true
+    }
+  ],
+  "all_path_edges_explicit": true,
+  "removed_edge_negative_control": true,
+  "passed": true,
+  "graph_fingerprint": "df783423d1b7b0139c652d721b7c8ce192a60e4a75aab8328a0c8d8f6ea3aceb",
+  "representative_paths": [
+    {
+      "nodes": [
+        {
+          "id": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL114147",
+          "label": "CHEMBL114147",
+          "short": "CHEMBL114147",
+          "kind": "compound",
+          "types": [
+            "ChEMBLCompound"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/measurement/chembl/395858",
+          "label": "395858",
+          "short": "395858",
+          "kind": "measurement",
+          "types": [
+            "IC50Measurement"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/assay/CHEMBL653512",
+          "label": "CHEMBL653512",
+          "short": "CHEMBL653512",
+          "kind": "assay",
+          "types": [
+            "BindingAssay"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464",
+          "label": "CHEMBL1147464",
+          "short": "CHEMBL1147464",
+          "kind": "publication",
+          "types": [
+            "Publication"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "subject": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL114147",
+          "predicate": "https://w3id.org/neurolead/schema#hasMeasurement",
+          "object": "https://w3id.org/neurolead/resource/measurement/chembl/395858",
+          "label": "hasMeasurement",
+          "subject_label": "CHEMBL114147",
+          "object_label": "395858",
+          "status": "explicit",
+          "literal": false
+        },
+        {
+          "subject": "https://w3id.org/neurolead/resource/measurement/chembl/395858",
+          "predicate": "https://w3id.org/neurolead/schema#measuredInAssay",
+          "object": "https://w3id.org/neurolead/resource/assay/CHEMBL653512",
+          "label": "measuredInAssay",
+          "subject_label": "395858",
+          "object_label": "CHEMBL653512",
+          "status": "explicit",
+          "literal": false
+        },
+        {
+          "subject": "https://w3id.org/neurolead/resource/assay/CHEMBL653512",
+          "predicate": "https://w3id.org/neurolead/schema#reportedIn",
+          "object": "https://w3id.org/neurolead/resource/publication/CHEMBL1147464",
+          "label": "reportedIn",
+          "subject_label": "CHEMBL653512",
+          "object_label": "CHEMBL1147464",
+          "status": "explicit",
+          "literal": false
+        }
+      ],
+      "hops": 3,
+      "verified": true
+    },
+    {
+      "nodes": [
+        {
+          "id": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL114147",
+          "label": "CHEMBL114147",
+          "short": "CHEMBL114147",
+          "kind": "compound",
+          "types": [
+            "ChEMBLCompound"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/measurement/chembl/395858",
+          "label": "395858",
+          "short": "395858",
+          "kind": "measurement",
+          "types": [
+            "IC50Measurement"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/assay/CHEMBL653512",
+          "label": "CHEMBL653512",
+          "short": "CHEMBL653512",
+          "kind": "assay",
+          "types": [
+            "BindingAssay"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/target/CHEMBL4822",
+          "label": "Human beta-secretase 1 BACE1",
+          "short": "CHEMBL4822",
+          "kind": "target",
+          "types": [
+            "ProteinTarget"
+          ]
+        },
+        {
+          "id": "https://w3id.org/neurolead/resource/organism/9606",
+          "label": "Homo sapiens",
+          "short": "9606",
+          "kind": "organism",
+          "types": [
+            "Organism"
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "subject": "https://w3id.org/neurolead/resource/compound/chembl/CHEMBL114147",
+          "predicate": "https://w3id.org/neurolead/schema#hasMeasurement",
+          "object": "https://w3id.org/neurolead/resource/measurement/chembl/395858",
+          "label": "hasMeasurement",
+          "subject_label": "CHEMBL114147",
+          "object_label": "395858",
+          "status": "explicit",
+          "literal": false
+        },
+        {
+          "subject": "https://w3id.org/neurolead/resource/measurement/chembl/395858",
+          "predicate": "https://w3id.org/neurolead/schema#measuredInAssay",
+          "object": "https://w3id.org/neurolead/resource/assay/CHEMBL653512",
+          "label": "measuredInAssay",
+          "subject_label": "395858",
+          "object_label": "CHEMBL653512",
+          "status": "explicit",
+          "literal": false
+        },
+        {
+          "subject": "https://w3id.org/neurolead/resource/assay/CHEMBL653512",
+          "predicate": "https://w3id.org/neurolead/schema#hasTarget",
+          "object": "https://w3id.org/neurolead/resource/target/CHEMBL4822",
+          "label": "hasTarget",
+          "subject_label": "CHEMBL653512",
+          "object_label": "Human beta-secretase 1 BACE1",
+          "status": "explicit",
+          "literal": false
+        },
+        {
+          "subject": "https://w3id.org/neurolead/resource/target/CHEMBL4822",
+          "predicate": "https://w3id.org/neurolead/schema#inOrganism",
+          "object": "https://w3id.org/neurolead/resource/organism/9606",
+          "label": "inOrganism",
+          "subject_label": "Human beta-secretase 1 BACE1",
+          "object_label": "Homo sapiens",
+          "status": "explicit",
+          "literal": false
+        }
+      ],
+      "hops": 4,
+      "verified": true
+    }
+  ]
+}
