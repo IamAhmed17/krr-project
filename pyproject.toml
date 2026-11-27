@@ -1,2 +1,13 @@
+[project]
+name = "neurolead"
+version = "2.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "fastapi==0.138.1",
+  "httpx==0.28.1",
+  "rdflib==7.6.0",
+  "uvicorn==0.49.0",
+]
+
 [tool.vercel]
 entrypoint = "App.main:app"
