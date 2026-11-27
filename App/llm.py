@@ -6,6 +6,8 @@ import os
 import re
 import time
 from decimal import Decimal
+import threading
+from urllib.parse import urlsplit
 import httpx
 from .config import ROOT, Settings
 
@@ -37,20 +39,29 @@ class ModelUnavailable(RuntimeError):
 class LLM:
     def __init__(self, settings=None):
         self.settings = settings or Settings.load()
+        self.rate_lock = threading.Lock()
+        self.last_request = 0.0
 
     def headers(self):
         key = os.environ.get(self.settings.api_key_env, '')
+        host = urlsplit(self.settings.llm_url)
+        if not key and host.scheme == 'https' and host.hostname == 'openrouter.ai':
+            from .secrets import openrouter_key
+            key = openrouter_key()
         return {'Authorization': 'Bearer ' + key} if key else {}
 
     def status(self):
         try:
+            if urlsplit(self.settings.llm_url).hostname == 'openrouter.ai':
+                auth = httpx.get(self.settings.llm_url.rstrip('/') + '/key', headers=self.headers(), timeout=10)
+                auth.raise_for_status()
             if self.settings.provider == 'ollama':
                 response = httpx.get(self.settings.llm_url.rstrip('/') + '/api/tags', timeout=3)
                 response.raise_for_status()
                 models = [m['name'] for m in response.json().get('models', [])]
                 available = self.settings.model in models
             else:
-                response = httpx.get(self.settings.llm_url.rstrip('/') + '/models', headers=self.headers(), timeout=3)
+                response = httpx.get(self.settings.llm_url.rstrip('/') + '/models', headers=self.headers(), timeout=10)
                 response.raise_for_status()
                 models = [m['id'] for m in response.json().get('data', [])]
                 available = self.settings.model in models
@@ -99,7 +110,24 @@ class LLM:
                            'response_format': {'type': 'json_object'}}
                 if self.settings.llm_url.startswith('http://127.0.0.1:8091'):
                     payload['response_format']['schema'] = schema
+                if urlsplit(self.settings.llm_url).hostname == 'openrouter.ai':
+                    payload['response_format'] = {'type': 'json_schema', 'json_schema': {
+                        'name': 'neurolead_response', 'strict': True,
+                        'schema': {'type': 'object', 'properties': {
+                            'answer': {'type': 'string'},
+                            'evidence_ids': schema['properties']['evidence_ids']},
+                            'required': ['answer', 'evidence_ids'], 'additionalProperties': False}}}
+                    payload['reasoning'] = {'enabled': False}
+                    if self.settings.model.endswith(':free'):
+                        payload['provider'] = {'max_price': {'prompt': 0, 'completion': 0}}
+                        with self.rate_lock:
+                            pause = 4.1 - (time.monotonic() - self.last_request)
+                            if pause > 0:
+                                time.sleep(pause)
+                            self.last_request = time.monotonic()
                 response = httpx.post(self.settings.llm_url.rstrip('/') + '/chat/completions', json=payload, headers=self.headers(), timeout=self.settings.timeout_seconds)
+                if response.status_code == 429:
+                    raise ModelUnavailable('The model provider rate limit was reached. Wait before retrying or select another configured model. The retrieved graph evidence is retained.')
                 response.raise_for_status()
                 data = response.json()
                 content = data['choices'][0]['message']['content']
@@ -149,6 +177,8 @@ class LLM:
                 'max_tokens': self.settings.max_tokens, 'elapsed_ms': round((time.perf_counter() - start) * 1000),
                 'generated_at': datetime.now(timezone.utc).isoformat(), 'prompts': messages,
                 'mode': 'kg_grounded' if grounded else 'llm_only'}
+        result['served_model'] = data.get('model', self.settings.model)
+        result['served_provider'] = data.get('provider', self.settings.provider)
         if grounded and retrieval['status'] == 'supported':
             from .evaluation import rubric, assess
             checks = rubric(retrieval['plan']['cq'], retrieval)

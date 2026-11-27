@@ -40,5 +40,12 @@
     "year": 2026,
     "url": "https://fastapi.tiangolo.com/advanced/events/",
     "used_for": "Loading graph resources once at application startup and serving the browser interface beside typed API routes."
+  },
+  {
+    "title": "OpenRouter structured outputs and API reference",
+    "authors": "OpenRouter",
+    "year": 2026,
+    "url": "https://openrouter.ai/docs/guides/features/structured-outputs",
+    "used_for": "The hosted model uses a strict answer/citation schema, fixed generation settings, explicit provider metadata and a zero-price route for free model IDs. The same hosted model is called in both paired conditions."
   }
 ]

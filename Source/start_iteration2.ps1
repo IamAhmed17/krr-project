@@ -1,10 +1,18 @@
-param([int]$Port = 8000, [int]$ModelPort = 8091, [switch]$ExternalModel)
+param([int]$Port = 8000, [int]$ModelPort = 8091, [switch]$ExternalModel, [switch]$LocalModel)
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $pythonExe = Join-Path $projectRoot '.venv\Scripts\python.exe'
 if (!(Test-Path -LiteralPath $pythonExe)) { throw 'Create the Python environment and install requirements-iteration2.txt first.' }
 $runtimeRoot = Join-Path $projectRoot '.runtime\llm'
-if (!$ExternalModel) {
+if ($LocalModel -and $ExternalModel) { throw 'Choose either LocalModel or ExternalModel.' }
+if ($LocalModel) {
+    $env:NEUROLEAD_LLM_URL = "http://127.0.0.1:$ModelPort/v1"
+    $env:NEUROLEAD_MODEL = 'neurolead-qwen'
+    $env:NEUROLEAD_PROVIDER = 'openai_compatible'
+}
+$configuredURL = & $pythonExe -B -c "import sys; sys.path.insert(0,sys.argv[1]); from App.config import Settings; print(Settings.load().llm_url)" $projectRoot
+$useExternalModel = !$LocalModel -and ($ExternalModel -or ($configuredURL -notmatch '^http://(127\.0\.0\.1|localhost):8091/v1/?$'))
+if (!$useExternalModel) {
     $serverExe = Join-Path $runtimeRoot 'bin\llama-server.exe'
     $manifestPath = Join-Path $runtimeRoot 'model_manifest.json'
     if (!(Test-Path -LiteralPath $manifestPath)) { throw 'Run Source/setup_local_llm.py first.' }

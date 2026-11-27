@@ -2,7 +2,30 @@
 
 A BACE1 research workspace with graph retrieval, multi-hop evidence paths, and a local LLM chat. Iteration 1 files remain in their original folders; the Iteration 2 app is in `App`.
 
-## Run Iteration 2
+## OpenRouter setup (primary option)
+
+The configured application uses `nvidia/nemotron-3.5-super-vl:free` through OpenRouter. Model availability and upstream free-tier limits can change. Free-model requests enforce a zero-price routing limit; if no suitable provider is available the app reports the provider error and retains its graph evidence.
+
+On Windows, configure or rotate your own key without displaying it:
+
+```powershell
+.\Source\configure_openrouter.ps1
+.\Source\start_iteration2.ps1
+```
+
+The setup prompt hides input and stores the key using Windows user-bound encryption under `.runtime/credentials`. The actual configuration and credential file are ignored by Git. On other platforms, set the `OPENROUTER_API_KEY` environment variable and use the fields from `config.example.toml` with OpenRouter's base URL `https://openrouter.ai/api/v1`. API keys are not included in browser responses, prompts or evaluation outputs.
+
+The already downloaded local Qwen model remains available as an explicit offline option:
+
+```powershell
+.\Source\start_iteration2.ps1 -LocalModel
+```
+
+Each evaluation run uses one fixed provider/model configuration. Switching model providers requires starting a new run. The recorded outputs identify the requested and served models, provider, generation settings and graph snapshot.
+
+Team GitHub accounts: [IamAhmed17](https://github.com/IamAhmed17) and [muzzammilyasin](https://github.com/muzzammilyasin). Each member must contribute genuine work using their own account, as required by the Iteration 2 brief.
+
+## Local model setup (offline option)
 
 Prerequisites: Python 3.11+, an 8 GB or larger Windows laptop, and about 3 GB free storage for the local model and inference runtime. Internet is needed for dependency/model setup; local chat needs no API key afterward.
 
