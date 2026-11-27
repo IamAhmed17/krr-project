@@ -230,7 +230,11 @@ $('#copy-query').onclick=async()=>{if(state.queryData){await navigator.clipboard
 
 async function loadEvaluation(){try{const data=await api('/api/evaluation');state.evalResult=data.result;renderEvaluation(data);if(data.progress.state==='running'&&!state.evalTimer)state.evalTimer=setInterval(loadEvaluation,3500);if(data.progress.state!=='running'&&state.evalTimer){clearInterval(state.evalTimer);state.evalTimer=null;}}catch(e){toast(e.message);}}
 function renderEvaluation(data) {
-  const result=data.result,s=result?.summary,p=data.progress;const running=p.state==='running';$('#run-evaluation').disabled=running;
+  const result=data.result,s=result?.summary,p=data.progress;const running=p.state==='running';$('#run-evaluation').disabled=running||data.can_run===false;
+  $('#run-evaluation').title=data.run_note||'';
+  let hostingNote=$('#evaluation-hosting-note');
+  if(!hostingNote){hostingNote=document.createElement('p');hostingNote.id='evaluation-hosting-note';hostingNote.className='quiet small';$('#evaluation-metrics').before(hostingNote);}
+  hostingNote.textContent=data.run_note||'';hostingNote.hidden=!data.run_note;
   $('#evaluation-progress').classList.toggle('hidden',!running&&p.state!=='failed');
   $('#evaluation-progress').innerHTML=p.state==='failed'?`Experiment stopped: ${esc(p.error)}. Completed outputs are preserved.`:`${esc(p.current || 'Preparing')} · ${esc(p.phase || '')} · ${p.completed} / ${p.total} questions<div class="progress-track"><div style="width:${p.completed/p.total*100}%"></div></div>`;
   const metric=(label,value,caption,accent=false)=>`<div class="metric ${accent?'accent':''}"><div class="metric-label">${label}</div><div class="metric-value">${value??'—'}${value!=null?'<small>/ 10</small>':''}</div><div class="metric-caption">${caption}</div></div>`;

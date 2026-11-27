@@ -24,8 +24,8 @@ class Settings:
         path = ROOT / 'config.toml'
         data = tomllib.loads(path.read_text(encoding='utf-8')).get('neurolead', {}) if path.exists() else {}
         data = {k: v for k, v in data.items() if k in cls.__dataclass_fields__}
-        for name in ['llm_url', 'model', 'provider', 'graphdb_url']:
+        for name, field in cls.__dataclass_fields__.items():
             value = os.environ.get('NEUROLEAD_' + name.upper())
             if value:
-                data[name] = value
+                data[name] = field.type(value)
         return cls(**data)

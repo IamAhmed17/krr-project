@@ -4,3 +4,6 @@ pyshacl==0.40.2
 requests>=2.32,<3
 networkx>=3,<4
 matplotlib>=3.9,<4
+fastapi==0.138.1
+uvicorn==0.49.0
+httpx==0.28.1

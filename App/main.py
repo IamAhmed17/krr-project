@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 import json
+import os
 import threading
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse
@@ -136,11 +137,16 @@ def reason(request: PathQuestion):
 
 @app.get('/api/evaluation')
 def evaluation():
-    return {'progress': app.state.evaluator.progress, 'result': app.state.evaluator.latest()}
+    hosted = os.environ.get('VERCEL') == '1'
+    return {'progress': app.state.evaluator.progress, 'result': app.state.evaluator.latest(),
+            'can_run': not hosted,
+            'run_note': 'Saved evaluation results are available here. Run new comparisons in the local app.' if hosted else ''}
 
 
 @app.post('/api/evaluation/run', status_code=202)
 def run_evaluation():
+    if os.environ.get('VERCEL') == '1':
+        raise HTTPException(403, 'Run new comparisons in the local app. Saved results remain available here.')
     if app.state.eval_thread and app.state.eval_thread.is_alive():
         raise HTTPException(409, 'An evaluation is already running.')
     if not app.state.llm.status()['ready']:

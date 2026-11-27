@@ -1,0 +1,15 @@
+.git
+.venv
+.runtime
+.qa
+__pycache__
+**/__pycache__
+*.pyc
+config.toml
+.env
+.env.*
+*.docx
+*.zip
+AI3001_Iteration1_*
+Results/Iteration2/runs
+Results/Iteration2/evaluation_progress.json

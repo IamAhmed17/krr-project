@@ -178,6 +178,17 @@ class APIBehavior(unittest.TestCase):
         self.assertEqual(self.client.get('/api/entity?uri=CHEMBL999999999').status_code, 404)
         self.assertEqual(self.client.get('/api/download/secrets.toml').status_code, 404)
 
+    def test_hosted_evaluation_is_read_only_and_saved_results_remain_available(self):
+        with patch.dict('os.environ', {'VERCEL': '1'}):
+            response = self.client.get('/api/evaluation')
+            self.assertEqual(response.status_code, 200)
+            self.assertFalse(response.json()['can_run'])
+            self.assertEqual(len(response.json()['result']['items']), 10)
+            with patch.object(self.client.app.state.evaluator, 'run') as run:
+                self.assertEqual(self.client.post('/api/evaluation/run').status_code, 403)
+                run.assert_not_called()
+            self.assertEqual(self.client.get('/api/download/evaluation.csv').status_code, 200)
+
     def test_retrieval_is_usable_without_a_model(self):
         result = self.client.post('/api/retrieve', json={'question': 'Q12'}).json()
         self.assertEqual(result['total_rows'], 1)
@@ -191,6 +202,22 @@ class APIBehavior(unittest.TestCase):
         self.assertFalse(r['predicted'])
         r = self.client.post('/api/reason', json={'entity': 'BACE_1', 'destination': 'publication'}).json()
         self.assertEqual(r['total_paths'], 0)
+
+
+class CloudSettings(unittest.TestCase):
+    def test_environment_overrides_local_settings_with_correct_types(self):
+        with patch.dict('os.environ', {'NEUROLEAD_LLM_URL': 'https://openrouter.ai/api/v1',
+                                      'NEUROLEAD_API_KEY_ENV': 'NEUROLEAD_LLM_API_KEY',
+                                      'NEUROLEAD_MAX_TOKENS': '640',
+                                      'NEUROLEAD_TEMPERATURE': '0.0',
+                                      'NEUROLEAD_TIMEOUT_SECONDS': '180'}):
+            settings = Settings.load()
+        self.assertEqual(settings.llm_url, 'https://openrouter.ai/api/v1')
+        self.assertEqual(settings.api_key_env, 'NEUROLEAD_LLM_API_KEY')
+        self.assertEqual(settings.max_tokens, 640)
+        self.assertIsInstance(settings.max_tokens, int)
+        self.assertIsInstance(settings.temperature, float)
+        self.assertEqual(settings.timeout_seconds, 180)
 
 
 if __name__ == '__main__':
