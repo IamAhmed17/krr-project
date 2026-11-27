@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "authors": "Lewis et al.",
+    "year": 2020,
+    "url": "https://doi.org/10.48550/arXiv.2005.11401",
+    "used_for": "Separating retrieval from generation and comparing a model with and without retrieved context. NeuroLead retrieves structured KG facts rather than using the paper's trained Wikipedia dense retriever."
+  },
+  {
+    "title": "Reasoning on Graphs: Faithful and Interpretable Large Language Model Reasoning",
+    "authors": "Luo, Li, Haffari and Pan",
+    "year": 2024,
+    "url": "https://doi.org/10.48550/arXiv.2310.01061",
+    "used_for": "Planning a relation sequence, retrieving valid paths, and exposing intermediate entities. NeuroLead uses a controlled domain planner and explicit graph traversal; it does not reproduce RoG's trained planning model or claim its benchmark performance."
+  },
+  {
+    "title": "SPARQL 1.1 Query Language",
+    "authors": "W3C",
+    "year": 2013,
+    "url": "https://www.w3.org/TR/sparql11-query/",
+    "used_for": "Live parameterized graph-pattern queries, aggregation, OPTIONAL and property paths. Existing Iteration 1 queries are also the independent reference for traversal validation."
+  },
+  {
+    "title": "Qwen2.5-3B-Instruct-GGUF model card",
+    "authors": "Qwen team",
+    "year": 2024,
+    "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF",
+    "used_for": "A CPU-compatible instruction model for actual generation in both evaluation conditions. The same model, seed, temperature and output budget are used in both conditions; small-model limitations are retained in the recorded results."
+  },
+  {
+    "title": "llama.cpp HTTP server",
+    "authors": "ggml-org contributors",
+    "year": 2026,
+    "url": "https://github.com/ggml-org/llama.cpp/tree/master/tools/server",
+    "used_for": "Local inference through an OpenAI-compatible chat endpoint, JSON output and CPU execution. The pinned binary and model checksums are verified by the setup script."
+  },
+  {
+    "title": "FastAPI lifespan and static files documentation",
+    "authors": "FastAPI contributors",
+    "year": 2026,
+    "url": "https://fastapi.tiangolo.com/advanced/events/",
+    "used_for": "Loading graph resources once at application startup and serving the browser interface beside typed API routes."
+  }
+]

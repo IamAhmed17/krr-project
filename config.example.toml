@@ -1,0 +1,14 @@
+[neurolead]
+# The included launcher starts this local CPU model. Credentials are optional.
+llm_url = "http://127.0.0.1:8091/v1"
+model = "neurolead-qwen"
+provider = "openai_compatible"
+api_key_env = "NEUROLEAD_LLM_API_KEY"
+# Optional: execute retrieval queries on your imported GraphDB repository.
+# Leave empty to use the supplied RDF graph locally.
+graphdb_url = ""
+repository = "neurolead-iteration1-owlrl"
+temperature = 0.0
+seed = 42
+max_tokens = 320
+timeout_seconds = 180
