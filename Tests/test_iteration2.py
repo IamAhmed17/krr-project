@@ -1,0 +1,177 @@
+"""Behavior checks for real retrieval, query parameters, proof paths and API limits.
+
+Run: python -B -m unittest discover -s Tests -v
+LLM integration is exercised separately by Source/evaluate_iteration2.py.
+"""
+from collections import Counter
+from pathlib import Path
+import json
+import unittest
+from unittest.mock import patch
+import httpx
+from rdflib import URIRef
+from App.config import ROOT
+from App.graph import KnowledgeGraph, N, E
+from App.retrieval import Retriever
+from App.llm import LLM
+from App.evaluation import validate_reasoning, rubric, assess
+
+
+def canonical(rows):
+    from decimal import Decimal, InvalidOperation
+    def value(v):
+        try:
+            return str(Decimal(v).normalize())
+        except InvalidOperation:
+            return v
+    return Counter(tuple(sorted((k, value(v)) for k, v in row.items())) for row in rows)
+
+
+class GraphBehavior(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.kg = KnowledgeGraph()
+        cls.r = Retriever(cls.kg)
+
+    def test_all_original_questions_match_saved_query_results(self):
+        for i, cq in self.r.cqs.items():
+            with self.subTest(cq=i):
+                result = self.r.retrieve(cq['question'])
+                payload = json.loads((ROOT / f'Results/GraphDB/Q{i:02}.json').read_text())
+                expected = [{k: v['value'] for k, v in row.items()} for row in payload['results']['bindings']]
+                self.assertEqual(canonical(result['rows']), canonical(expected))
+
+    def test_changed_thresholds_are_executed_and_match_independent_source_filter(self):
+        import csv
+        from decimal import Decimal as D
+        with (ROOT / 'Dataset/raw/bace.csv').open(encoding='utf-8-sig', newline='') as f:
+            expected = {r['CID'] for r in csv.DictReader(f) if D(r['pIC50']) > 7 and D(r['MW']) < 400 and D(r['AlogP']) <= 5 and D(r['HBA']) <= 10 and D(r['HBD']) <= 5}
+        actual = self.r.retrieve('Find compounds with pIC50 above 7 and MW under 400')
+        self.assertEqual({r['compound'].split('/')[-1] for r in actual['rows']}, expected)
+        self.assertIn('?pIC50 > 7', actual['sparql'])
+        self.assertIn('?mw < 400', actual['sparql'])
+
+    def test_entity_linked_paths_keep_intermediate_entities(self):
+        actual = self.r.retrieve('Trace the assay and publication evidence for CHEMBL39451')
+        self.assertEqual(actual['total_rows'], 1)
+        self.assertEqual(actual['paths'][0]['hops'], 3)
+        self.assertTrue(actual['paths'][0]['verified'])
+        self.assertEqual(actual['rows'][0]['assay'].split('/')[-1], 'CHEMBL653504')
+        self.assertEqual(actual['rows'][0]['publication'].split('/')[-1], 'CHEMBL1149106')
+
+    def test_entity_follow_up_resolves_previous_record(self):
+        actual = self.r.retrieve('Show its publication evidence', [{'role': 'user', 'content': 'Tell me about CHEMBL39451'}])
+        self.assertEqual(actual['plan']['entity'], str(E['compound/chembl/CHEMBL39451']))
+
+    def test_source_record_without_assay_does_not_acquire_fake_provenance(self):
+        actual = self.r.retrieve('Trace publication evidence for BACE_1')
+        self.assertEqual(actual['total_rows'], 1)
+        self.assertNotIn('publication', actual['rows'][0])
+        self.assertEqual(actual['paths'], [])
+
+    def test_chembl_properties_are_retrieved_without_substituting_bace_activity(self):
+        actual = self.r.retrieve('What is the molecular weight of CHEMBL39451?')
+        self.assertEqual(actual['plan']['cq'], 0)
+        properties = actual['facts']['entity']['properties']
+        self.assertTrue(any(p['label'] == 'molecularWeight' for p in properties))
+        unsupported = self.r.retrieve('Find ChEMBL compounds with pIC50 above 7')
+        self.assertEqual(unsupported['status'], 'insufficient_evidence')
+
+    def test_inferred_class_nodes_can_be_inspected(self):
+        detail = self.kg.detail(str(N.Compound))
+        self.assertEqual(detail['kind'], 'class')
+        self.assertEqual(detail['short'], 'Compound')
+
+    def test_out_of_scope_and_unknown_entities_return_no_fake_evidence(self):
+        for q in ['What dose should a patient take?', 'Show evidence for CHEMBL999999999', 'Who won the football match?']:
+            with self.subTest(question=q):
+                result = self.r.retrieve(q)
+                self.assertEqual(result['status'], 'insufficient_evidence')
+                self.assertEqual(result['evidence'], [])
+                self.assertEqual(result['sparql'], '')
+
+    def test_numeric_input_cannot_inject_a_query(self):
+        result = self.r.retrieve('Find compounds with MW <= 400; DROP ALL; pIC50 >= 7')
+        self.assertNotIn('DROP', result['sparql'])
+        self.assertTrue(result['sparql'].split('SELECT', 1)[1])
+
+    def test_no_matches_are_a_valid_result(self):
+        result = self.r.retrieve('Find compounds with pIC50 >= 99')
+        self.assertEqual(result['status'], 'no_matches')
+        self.assertEqual(result['total_rows'], 0)
+
+    def test_schema_inference_has_an_explicit_witness(self):
+        triple = (E['measurement/chembl/35255'], N.supportedByPublication, E['publication/CHEMBL1149106'])
+        self.assertNotIn(triple, self.kg.explicit)
+        self.assertIn(triple, self.kg.reasoned)
+        proof = self.kg.proof(triple)
+        self.assertEqual(proof['hops'], 2)
+        self.assertTrue(proof['verified'])
+
+    def test_neighborhood_does_not_expand_shared_dataset_into_unrelated_compounds(self):
+        graph = self.kg.neighborhood('CHEMBL39451')
+        compounds = [n for n in graph['nodes'] if n['kind'] == 'compound']
+        self.assertEqual(len(compounds), 1)
+        self.assertLess(len(graph['nodes']), 15)
+
+    def test_independent_multi_hop_validation_and_edge_negative_control(self):
+        before = len(self.kg.explicit)
+        result = validate_reasoning(self.r)
+        self.assertTrue(result['passed'])
+        self.assertEqual(len(self.kg.explicit), before)
+
+    def test_llm_cannot_claim_an_unknown_citation_or_entity_is_verified(self):
+        retrieval = self.r.retrieve('Trace evidence for CHEMBL39451')
+        payload = {'choices': [{'message': {'content': json.dumps({'answer': 'CHEMBL999999999 [E99]', 'evidence_ids': ['E99']})}, 'finish_reason': 'stop'}]}
+        response = httpx.Response(200, json=payload, request=httpx.Request('POST', 'http://test/chat'))
+        with patch('App.llm.httpx.post', return_value=response):
+            result = LLM().generate('Test citation validation', retrieval)
+        self.assertEqual(result['evidence_ids'], [])
+        self.assertEqual(result['invalid_evidence_ids'], ['E99'])
+        self.assertEqual(result['unsupported_entities'], ['CHEMBL999999999'])
+        self.assertTrue(result['warnings'])
+
+
+class APIBehavior(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from fastapi.testclient import TestClient
+        from App.main import app
+        cls.client = TestClient(app)
+        cls.client.__enter__()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.client.__exit__(None, None, None)
+
+    def test_static_app_and_query_api(self):
+        self.assertEqual(self.client.get('/').status_code, 200)
+        self.assertEqual(self.client.get('/static/app.js').status_code, 200)
+        self.assertEqual(len(self.client.get('/api/catalog').json()), 15)
+        result = self.client.get('/api/queries/Q09?infer=false').json()
+        self.assertEqual(result['rows'][0]['count'], '0')
+
+    def test_invalid_inputs_are_rejected(self):
+        for data in [{'question': ''}, {'question': 'x' * 2001}, {'question': 'A question', 'mode': 'invent_answers'}]:
+            self.assertEqual(self.client.post('/api/retrieve', json=data).status_code, 422)
+        self.assertEqual(self.client.get('/api/queries/Q99').status_code, 404)
+        self.assertEqual(self.client.get('/api/entity?uri=CHEMBL999999999').status_code, 404)
+        self.assertEqual(self.client.get('/api/download/secrets.toml').status_code, 404)
+
+    def test_retrieval_is_usable_without_a_model(self):
+        result = self.client.post('/api/retrieve', json={'question': 'Q12'}).json()
+        self.assertEqual(result['total_rows'], 1)
+        self.assertEqual(result['rows'][0]['low'], '50.0')
+
+    def test_interactive_path_tracing_uses_explicit_edges(self):
+        r = self.client.post('/api/reason', json={'entity': 'CHEMBL39451', 'destination': 'publication'}).json()
+        self.assertEqual(r['total_paths'], 1)
+        self.assertEqual(r['paths'][0]['hops'], 3)
+        self.assertTrue(r['paths'][0]['verified'])
+        self.assertFalse(r['predicted'])
+        r = self.client.post('/api/reason', json={'entity': 'BACE_1', 'destination': 'publication'}).json()
+        self.assertEqual(r['total_paths'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()
