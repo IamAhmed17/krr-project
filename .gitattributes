@@ -1,0 +1,6 @@
+# Preserve archived-source checksums and serialized artifacts on every platform.
+* -text
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
