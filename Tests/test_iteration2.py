@@ -194,6 +194,24 @@ class APIBehavior(unittest.TestCase):
         self.assertEqual(result['total_rows'], 1)
         self.assertEqual(result['rows'][0]['low'], '50.0')
 
+    def test_answer_modes_control_whether_graph_context_reaches_the_llm(self):
+        question = 'Which observations lack assay provenance in the imported graph?'
+        for mode in ['llm_only', 'kg_grounded']:
+            with self.subTest(mode=mode), patch.object(self.client.app.state.llm, 'generate',
+                    return_value={'answer': 'A test response', 'mode': mode}) as generate:
+                response = self.client.post('/api/chat', json={'question': question, 'mode': mode})
+                self.assertEqual(response.status_code, 200)
+                sent_question, context = generate.call_args.args
+                self.assertEqual(sent_question, question)
+                if mode == 'llm_only':
+                    self.assertIsNone(context)
+                    self.assertIsNone(response.json()['retrieval'])
+                else:
+                    self.assertEqual(context['total_rows'], 1513)
+                    self.assertTrue(context['sparql'])
+                    self.assertTrue(context['evidence'])
+                    self.assertIn('VERIFIED QUERY FACTS', context['context'])
+
     def test_interactive_path_tracing_uses_explicit_edges(self):
         r = self.client.post('/api/reason', json={'entity': 'CHEMBL39451', 'destination': 'publication'}).json()
         self.assertEqual(r['total_paths'], 1)

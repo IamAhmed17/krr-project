@@ -23,7 +23,7 @@ function toast(text) { $('#toast').textContent = text; $('#toast').classList.add
 function switchView(view, preserveGraph=false) {
   state.view=view; $$('.view').forEach(x=>x.classList.toggle('active',x.id===`view-${view}`));
   $$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
-  $('#page-name').textContent = {chat:'Research chat',explorer:'Graph explorer',queries:'Query lab',evaluation:'Evaluation',about:'Project & sources'}[view];
+  $('#page-name').textContent = {chat:'Research chat',explorer:'Graph explorer',queries:'Query lab',evaluation:'Evaluation',guide:'How to use',about:'Project & sources'}[view];
   $('#sidebar').classList.remove('open');
   if(view==='explorer') { searchEntities(); if(!preserveGraph) loadGraph(state.graphEntity); }
   if(view==='queries' && !state.queryData) loadQuery(state.queryId);
@@ -31,6 +31,10 @@ function switchView(view, preserveGraph=false) {
   if(view==='about') loadAbout();
 }
 document.addEventListener('click', e => {
+  const modeButton=e.target.closest('[data-answer-mode]'); if(modeButton) setAnswerMode(modeButton.dataset.answerMode);
+  const demo=e.target.closest('[data-demo-mode]'); if(demo && !state.busy) { setAnswerMode(demo.dataset.demoMode); switchView('chat'); $('#question').value='Which observations lack assay provenance in the imported graph?'; $('#question').focus(); }
+  const guideTrace=e.target.closest('[data-guide-trace]'); if(guideTrace) { state.graphEntity=guideTrace.dataset.guideTrace; switchView('explorer'); }
+  const mobileTab=e.target.closest('[data-mobile-tab]'); if(mobileTab && ['evidence','query','context'].includes(mobileTab.dataset.mobileTab)) { state.tab=mobileTab.dataset.mobileTab;renderEvidence();refreshMobileEvidence(); }
   const nav=e.target.closest('[data-view]'); if(nav) switchView(nav.dataset.view);
   const suggestion=e.target.closest('[data-question]'); if(suggestion) { $('#question').value=suggestion.dataset.question; submitQuestion(); }
   const trace=e.target.closest('[data-trace]'); if(trace && state.retrieval) { openEvidencePath(state.retrieval.paths,Number(trace.dataset.trace)); }
@@ -45,8 +49,22 @@ async function loadHealth(notify=false) {
     $('#graph-status').classList.remove('offline');
     $('#hero-stats').innerHTML=`<span>${fmt(data.graph.compounds)} compound records</span><span>${fmt(data.graph.measurements)} observations</span><span>${fmt(data.graph.explicit_triples)} explicit triples</span>`;
     $('#model-caption').textContent=data.llm.ready ? `${data.llm.model} · Connected` : 'Model offline · Graph retrieval is available';
+    $('#guide-model-status').textContent=data.llm.ready ? `LLM connected: ${data.llm.model}. Both answer modes use this model; KG + RAG also supplies retrieved graph evidence.` : 'LLM offline. You can inspect the graph, queries, and saved evaluation now. Connect the model before trying either chat mode.';
     if(notify) toast(data.llm.ready ? 'Graph and language model are connected.' : 'Graph connected. Start or configure the language model.');
-  } catch(e) { $('#graph-status').innerHTML='<i></i>Server unavailable'; $('#graph-status').classList.add('offline'); $('#model-caption').textContent='Cannot reach the application server'; if(notify)toast(e.message); }
+  } catch(e) { $('#graph-status').innerHTML='<i></i>Server unavailable'; $('#graph-status').classList.add('offline'); $('#model-caption').textContent='Cannot reach the application server'; $('#guide-model-status').textContent='The application server is unavailable. Reconnect before running the demonstration.'; if(notify)toast(e.message); }
+}
+function updateModeUI() {
+  const grounded=$('#chat-mode').value==='kg_grounded';
+  $$('[data-answer-mode]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.answerMode===$('#chat-mode').value)); b.disabled=state.busy;});
+  $('#mode-title').textContent=grounded?'KG + RAG · Answer with graph evidence':'LLM only · Answer without graph retrieval';
+  $('#mode-description').textContent=grounded?'Retrieve BACE1 facts and reasoning paths, then ask the LLM to explain them with evidence citations.':'Ask the same language model using its learned knowledge. Our graph, SPARQL results, and evidence are not supplied.';
+  const steps=grounded?['Question','Graph retrieval','LLM','Answer + evidence']:['Question','LLM','Generated answer'];
+  $('#mode-flow').innerHTML=steps.map(esc).map(s=>`<span>${s}</span>`).join('<b aria-hidden="true">→</b>');
+  $('#composer-source').textContent=grounded?'KG + RAG · Your BACE1 graph':'LLM only · No graph context';
+}
+function setAnswerMode(mode) {
+  if(!['kg_grounded','llm_only'].includes(mode)||state.busy)return;
+  $('#chat-mode').value=mode;state.retrieval=null;$('#mobile-evidence')?.remove();updateModeUI();renderEvidence();
 }
 function renderRecent() {
   $('#recent-list').innerHTML=state.conversations.length ? state.conversations.slice(0,5).map(c=>`<button class="recent-item" data-conversation="${esc(c.id)}">${esc(c.title)}</button>`).join('') : '<p class="quiet small">Your research starts here.</p>';
@@ -72,8 +90,8 @@ function formatAnswer(text) {
 }
 function renderMessages() {
   $('#welcome').classList.toggle('hidden',state.messages.length>0);
-  $('#messages').innerHTML=state.messages.map((m,index)=>m.role==='user' ? `<article class="message user"><div class="user-bubble">${esc(m.content)}</div></article>` : `<article class="message assistant"><div class="assistant-heading"><span class="assistant-logo">${icon('graph')}</span><strong>NeuroLead</strong><span>${esc(m.generation?.mode==='llm_only'?'LLM only':m.generation?'KG-grounded':'Evidence retrieval')}</span></div>${m.retrieval?.readable_facts?.length?`<details class="graph-fact-summary" ${m.warnings?.length?'open':''}><summary>Verified graph result · ${esc(m.retrieval.plan.title)}</summary><div>${m.retrieval.readable_facts.map(line=>`<p>${esc(line)}</p>`).join('')}</div></details>`:''}<div class="generated-label">${m.generation?'Generated explanation':'Connection / retrieval status'}</div><div class="answer-text">${formatAnswer(m.content)}</div>${m.warnings?.length?`<div class="message-warning">${m.warnings.map(esc).join('<br>')}</div>`:''}<div class="message-meta">${m.retrieval?`<button class="evidence-chip inspect" data-message="${index}">${icon('graph')}${m.retrieval.evidence.length} evidence entries</button><button class="evidence-chip results-button" data-message="${index}">${fmt(m.retrieval.total_rows)} result rows</button>`:''}${(m.generation?.evidence_ids||[]).map(id=>`<button class="evidence-chip citation" data-citation="${esc(id)}">${esc(id)}</button>`).join('')}${m.generation?`<span class="quiet">${esc(m.generation.model)} · ${(m.generation.elapsed_ms/1000).toFixed(1)}s</span>`:''}<button class="icon-btn copy-answer" data-message="${index}" aria-label="Copy answer">${icon('copy')}</button></div></article>`).join('');
-  if(state.busy)$('#messages').insertAdjacentHTML('beforeend',`<div class="message" id="pending"><div class="assistant-heading"><span class="assistant-logo">${icon('graph')}</span><strong>NeuroLead</strong></div><div class="pending"><span class="spinner"></span><span id="pending-text">Retrieving graph evidence…</span></div></div>`);
+  $('#messages').innerHTML=state.messages.map((m,index)=>m.role==='user' ? `<article class="message user"><div class="user-bubble">${esc(m.content)}</div></article>` : `<article class="message assistant"><div class="assistant-heading"><span class="assistant-logo">${icon('graph')}</span><strong>NeuroLead</strong><span>${esc(m.generation?.mode==='llm_only'?'LLM only':m.generation?'KG + RAG':'Evidence retrieval')}</span></div>${m.retrieval?.readable_facts?.length?`<details class="graph-fact-summary" ${m.warnings?.length?'open':''}><summary>Verified graph result · ${esc(m.retrieval.plan.title)}</summary><div>${m.retrieval.readable_facts.map(line=>`<p>${esc(line)}</p>`).join('')}</div></details>`:''}<div class="generated-label">${m.generation?'Generated explanation':'Connection / retrieval status'}</div><div class="answer-text">${formatAnswer(m.content)}</div>${m.warnings?.length?`<div class="message-warning">${m.warnings.map(esc).join('<br>')}</div>`:''}<div class="message-meta">${m.retrieval?`<button class="evidence-chip inspect" data-message="${index}">${icon('graph')}${m.retrieval.evidence.length} evidence entries</button><button class="evidence-chip results-button" data-message="${index}">${fmt(m.retrieval.total_rows)} result rows</button>`:''}${(m.generation?.evidence_ids||[]).map(id=>`<button class="evidence-chip citation" data-citation="${esc(id)}">${esc(id)}</button>`).join('')}${m.generation?`<span class="quiet">${esc(m.generation.model)} · ${(m.generation.elapsed_ms/1000).toFixed(1)}s</span>`:''}<button class="icon-btn copy-answer" data-message="${index}" aria-label="Copy answer">${icon('copy')}</button></div></article>`).join('');
+  if(state.busy)$('#messages').insertAdjacentHTML('beforeend',`<div class="message" id="pending"><div class="assistant-heading"><span class="assistant-logo">${icon('graph')}</span><strong>NeuroLead</strong></div><div class="pending"><span class="spinner"></span><span id="pending-text">${$('#chat-mode').value==='kg_grounded'?'Retrieving graph evidence…':'Asking the language model without graph context…'}</span></div></div>`);
   requestAnimationFrame(()=>{$('#chat-scroll').scrollTop=$('#chat-scroll').scrollHeight;});
 }
 $('#messages').addEventListener('click',async e=>{
@@ -87,15 +105,21 @@ $('#messages').addEventListener('click',async e=>{
 });
 function showMobileEvidence(r) {
   const existing=$('#mobile-evidence'); if(existing){existing.remove();return;}
+  state.retrieval=r;state.tab='evidence';renderEvidence();
   const box=document.createElement('div');box.id='mobile-evidence';box.className='panel';box.style.cssText='position:fixed;inset:85px 15px 20px;z-index:50;overflow:auto;padding:20px;background:white;box-shadow:0 0 0 100vmax #153f3866';
-  box.innerHTML=`<div class="panel-heading"><strong>Retrieved evidence</strong><button class="icon-btn" id="close-mobile-evidence" aria-label="Close evidence">${icon('close')}</button></div>${evidenceHTML(r)}`;
-  document.body.append(box);$('#close-mobile-evidence').onclick=()=>box.remove();
+  box.innerHTML=`<div class="panel-heading"><strong>Retrieved evidence</strong><button class="icon-btn" id="close-mobile-evidence" aria-label="Close evidence">${icon('close')}</button></div><div class="tabs" role="tablist" aria-label="Mobile evidence inspector"><button class="tab" role="tab" data-mobile-tab="evidence">Evidence</button><button class="tab" role="tab" data-mobile-tab="query">SPARQL</button><button class="tab" role="tab" data-mobile-tab="context">Context</button></div><div id="mobile-evidence-content"></div>`;
+  document.body.append(box);$('#close-mobile-evidence').onclick=()=>box.remove();refreshMobileEvidence();
+}
+function refreshMobileEvidence() {
+  const content=$('#mobile-evidence-content');if(!content)return;
+  content.innerHTML=$('#evidence-body').innerHTML;
+  $$('[data-mobile-tab]').forEach(b=>{const selected=b.dataset.mobileTab===state.tab;b.classList.toggle('active',selected);b.setAttribute('aria-selected',String(selected));});
 }
 async function submitQuestion() {
   const question=$('#question').value.trim();if(question.length<2||state.busy)return;
   const history=state.messages.slice(-8).map(m=>({role:m.role,content:m.content.slice(0,5000)}));
   const mode=$('#chat-mode').value;
-  state.messages.push({role:'user',content:question});state.busy=true;$('#send').disabled=true;$('#question').value='';$('#question').style.height='auto';renderMessages();
+  state.retrieval=null;state.tab='evidence';state.messages.push({role:'user',content:question});state.busy=true;$('#send').disabled=true;$('#question').value='';$('#question').style.height='auto';updateModeUI();renderEvidence();renderMessages();
   const payload={question,history,mode};
   try {
     if(mode==='kg_grounded') {
@@ -108,12 +132,11 @@ async function submitQuestion() {
   } catch(e) {
     if(e.retrieval)state.retrieval=e.retrieval;
     state.messages.push({role:'assistant',content:e.message,retrieval:mode==='kg_grounded'?state.retrieval:null,warnings:['No LLM answer was produced. Any displayed evidence is retrieved graph data.']});
-  } finally {state.busy=false;$('#send').disabled=false;renderMessages();renderEvidence();saveConversation();}
+  } finally {state.busy=false;$('#send').disabled=false;updateModeUI();renderMessages();renderEvidence();saveConversation();}
 }
 $('#chat-form').addEventListener('submit',e=>{e.preventDefault();submitQuestion();});
 $('#question').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submitQuestion();}});
 $('#question').addEventListener('input',()=>{$('#question').style.height='auto';$('#question').style.height=Math.min($('#question').scrollHeight,130)+'px';});
-$('#chat-mode').addEventListener('change',()=>{$('#composer-source').textContent=$('#chat-mode').value==='kg_grounded'?'Your BACE1 knowledge graph':'Model knowledge only · No graph retrieval';});
 $('#export-chat').addEventListener('click',()=>{if(!state.messages.length){toast('Start a conversation first.');return;}const b=new Blob([JSON.stringify({exported_at:new Date().toISOString(),messages:state.messages},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='neurolead-conversation.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);});
 
 $$('.tab').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;renderEvidence();}));
@@ -139,7 +162,7 @@ const emptyInspector=$('#evidence-body').innerHTML;
 function renderEvidence() {
   $$('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===state.tab));
   $('#evidence-count').textContent=state.retrieval?.evidence.length || 0;
-  if(!state.retrieval){$('#evidence-body').innerHTML=emptyInspector;return;}
+  if(!state.retrieval){$('#evidence-body').innerHTML=$('#chat-mode').value==='llm_only'?'<div class="evidence-empty"><h3>LLM only: no graph retrieval</h3><p>This mode does not run a graph query or supply graph evidence to the model. Switch to KG + RAG to inspect retrieved facts, SPARQL, and model context.</p><button class="text-btn" data-view="guide">How the modes differ →</button></div>':emptyInspector;return;}
   const r=state.retrieval;
   if(state.tab==='evidence')$('#evidence-body').innerHTML=evidenceHTML(r);
   else if(state.tab==='query')$('#evidence-body').innerHTML=`<p class="quiet small">Executed at question time. Only validated entity IDs and numerical parameters are inserted.</p><pre class="code-block">${esc(r.sparql || 'No query was executed: insufficient graph scope.')}</pre>`;
@@ -248,4 +271,4 @@ $('#run-evaluation').onclick=async()=>{try{await api('/api/evaluation/run',{meth
 async function loadReasoning(){try{const data=await api('/api/reasoning');$('#reasoning-results').innerHTML=data.checks.length?`<div class="reasoning-checks">${data.checks.map(c=>`<div class="reasoning-check"><strong>${esc(c.query)} · ${c.hops} hops ${c.passed?'✓':'×'}</strong><span>${c.path_answers} traversal answers<br>${c.reference_answers} reference answers</span></div>`).join('')}<div class="reasoning-check"><strong>Witness checks ${data.all_path_edges_explicit&&data.removed_edge_negative_control?'✓':'×'}</strong><span>Every edge exists<br>Removed-edge negative control</span></div></div>`:'<div class="empty-state">Run Source/evaluate_iteration2.py to save traversal validation.</div>';}catch(e){toast(e.message);}}
 async function loadAbout(){try{const m=await api('/api/method'),g=state.health?.graph,l=state.health?.llm;$('#about-content').innerHTML=`<div class="about-grid"><article class="panel about-card"><h2>A graph-first research assistant.</h2><p>NeuroLead connects BACE1 compound records, observations, assays, targets and publications. It retrieves evidence at question time and asks the model to explain that evidence.</p><div class="architecture"><span>Question</span><b>→</b><span>Graph retrieval</span><b>→</b><span>Reasoning paths</span><b>→</b><span>LLM</span><b>→</b><span>Answer + evidence</span></div><div class="connection-state"><span>Graph backend</span><strong>${esc(g?.backend || 'Loading')}</strong></div><div class="connection-state"><span>Language model</span><strong>${esc(l?.display_model || l?.model || 'Not configured')}</strong></div><div class="connection-state"><span>Model connection</span><strong>${l?.ready?'Connected':'Offline'}</strong></div><div class="connection-state"><span>Knowledge model</span><strong>${g?.classes || '—'} classes · ${g?.object_properties || '—'} object properties</strong></div></article><article class="panel about-card"><h2>Reasoning you can inspect.</h2><p><strong>${esc(m.selected_option)}</strong></p><p>${esc(m.planner)}. ${esc(m.reasoning)}</p><p>${esc(m.retrieval)} ${esc(m.generation)}</p><p>Solid paths show explicit graph edges. Schema-derived conclusions are labeled separately. Generated text is always presented as a model response.</p></article><article class="panel about-card"><h2>Scope and limitations</h2><ul>${m.limits.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article><article class="panel about-card"><h2>Source snapshot</h2><p>MoleculeNet BACE: 1,513 compound records.<br>ChEMBL: 100 observations, 93 compounds, 12 assays and 8 publications.<br>Target: human BACE1, CHEMBL4822.</p><p>The source archives and their checksums are retained in Dataset. The model is not given access to the web during local generation.</p><p>Team krr-42-neurolead<br>Muhammad Ahmed · 24i-2536<br>Muzzammil Yasin · 24i-0115</p></article><article class="panel about-card" style="grid-column:1/-1"><h2>Research and implementation references</h2>${m.references.map(r=>`<div class="source-reference"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a><small>${esc(r.authors)} · ${r.year}</small><p>${esc(r.used_for)}</p></div>`).join('')}</article></div>`;}catch(e){toast(e.message);}}
 
-renderRecent();loadHealth();loadCatalog().catch(e=>toast(e.message));loadReasoning();
+updateModeUI();renderRecent();loadHealth();loadCatalog().catch(e=>toast(e.message));loadReasoning();
