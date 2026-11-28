@@ -4,6 +4,7 @@
 __pycache__/
 *.pyc
 AI3001_Iteration1_*.zip
+/*.zip
 config.toml
 .env
 .env.*

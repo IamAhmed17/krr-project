@@ -1,152 +1,210 @@
-# NeuroLead
+# NeuroLead: KRR Project
 
-A BACE1 research workspace with graph retrieval, multi-hop evidence paths, and a local LLM chat. Iteration 1 files remain in their original folders; the Iteration 2 app is in `App`.
+NeuroLead is a research application for exploring BACE1 compound evidence. It combines an ontology, an RDF knowledge graph, SPARQL queries, multi-hop reasoning, and an LLM that explains retrieved evidence.
 
-## OpenRouter setup (primary option)
+Team: **krr-42-neurolead**, Section **AI-C**
 
-The configured application uses `nvidia/nemotron-3.5-super-vl:free` through OpenRouter. Model availability and upstream free-tier limits can change. Free-model requests enforce a zero-price routing limit; if no suitable provider is available the app reports the provider error and retains its graph evidence.
+| Member | Roll number |
+| --- | --- |
+| Muhammad Ahmed | 24i-2536 |
+| Muzzammil Yasin | 24i-0115 |
 
-On Windows, configure or rotate your own key without displaying it:
+Repository: https://github.com/IamAhmed17/krr-project
 
-```powershell
-.\Source\configure_openrouter.ps1
-.\Source\start_iteration2.ps1
-```
+Hosted application: https://neurolead-topaz.vercel.app
 
-The setup prompt hides input and stores the key using Windows user-bound encryption under `.runtime/credentials`. The actual configuration and credential file are ignored by Git. On other platforms, set the `OPENROUTER_API_KEY` environment variable and use the fields from `config.example.toml` with OpenRouter's base URL `https://openrouter.ai/api/v1`. API keys are not included in browser responses, prompts or evaluation outputs.
+## 1. What the project does
 
-The already downloaded local Qwen model remains available as an explicit offline option:
+The project helps researchers filter compound records by experimental activity and molecular properties, trace supporting assays and publications, and identify missing or differing evidence. Its scope is BACE1 research data. It does not establish that a compound is safe, effective, or suitable for treating a patient.
 
-```powershell
-.\Source\start_iteration2.ps1 -LocalModel
-```
+The two data sources are:
 
-Each evaluation run uses one fixed provider/model configuration. Switching model providers requires starting a new run. The recorded outputs identify the requested and served models, provider, generation settings and graph snapshot.
+- **MoleculeNet BACE:** 1,513 compound records, including molecular properties and activity information.
+- **ChEMBL:** an archived subset containing 100 observations, 93 compounds, 12 assays, and 8 publications associated with human BACE1. This is not the full ChEMBL database.
 
-Team GitHub accounts: [IamAhmed17](https://github.com/IamAhmed17) and [muzzammilyasin](https://github.com/muzzammilyasin). Each member must contribute genuine work using their own account, as required by the Iteration 2 brief.
+The two sources keep separate compound identities. The implementation does not assume that similarly named records from different sources represent the same molecule.
 
-## Local model setup (offline option)
+## 2. Run the application on Windows
 
-Prerequisites: Python 3.11+, an 8 GB or larger Windows laptop, and about 3 GB free storage for the local model and inference runtime. Internet is needed for dependency/model setup; local chat needs no API key afterward.
+Use **Python 3.13**, which is the version used for the tested implementation and Vercel configuration. Extract the ZIP, open PowerShell in the extracted project folder, and run:
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-iteration2.txt
-.\.venv\Scripts\python.exe Source/setup_local_llm.py
-.\Source\start_iteration2.ps1
 ```
 
-Open **http://127.0.0.1:8000**. The launcher starts a hidden CPU model server on port 8091 and serves the FastAPI application on port 8000. Leave the application terminal running. The model download is verified against its pinned upstream checksum. For a smaller model, run setup with `--small` before launching.
-
-The app provides:
-
-- Research chat with live graph retrieval, generated explanations, citations and inspectable context.
-- A graph explorer with record search, entity details and complete publication/target paths.
-- All 15 original competency queries, including an inference on/off comparison.
-- A paired 10-question evaluation with actual model outputs and a disclosed automatic scoring rubric.
-- Method descriptions, implementation references and data-scope limitations.
-
-Local retrieval uses the supplied Turtle files and does not require GraphDB to be running. To query GraphDB instead, copy `config.example.toml` to `config.toml` and set `graphdb_url` to your Workbench URL; import the matching explicit graph first. Entity details and proof verification still use the supplied graph, so both stores must contain the same snapshot.
-
-For an existing OpenAI-compatible API or Ollama model, configure its URL, model and provider in `config.toml`, set any required key in the environment variable named by `api_key_env`, and launch with `-ExternalModel`. Never commit `config.toml` or API credentials. Ollama uses its server root URL, for example `http://127.0.0.1:11434`, with provider `ollama`; compatible chat APIs use the base URL ending in `/v1`.
+### Chat using your own OpenRouter key
 
 ```powershell
+.\Source\configure_openrouter.ps1
 .\Source\start_iteration2.ps1 -ExternalModel
 ```
 
-The planner supports the original CQs, recognized compound IDs, entity follow-ups, activity/property thresholds and publication-year filters. It uses a controlled domain vocabulary, not unrestricted text-to-SPARQL. Ask a question such as `Find compounds with pIC50 above 7 and MW under 400` or `Trace publication evidence for CHEMBL39451`. Unknown entities and unsupported clinical questions return an evidence limitation rather than invented graph facts.
+The configuration script asks for your key with hidden input. It creates a local `config.toml` and stores the key using Windows user-bound encryption under `.runtime/credentials`. These files are excluded from Git and are not included in this ZIP. Each person must configure their own key on their own computer.
 
-## Tests and evaluation
+Open **http://127.0.0.1:8000** and leave the application terminal running. Stop it with **Ctrl+C** when finished.
 
-With the local model running:
+The setup script defaults to `nvidia/nemotron-3.5-super-vl:free`. Model availability and free-tier quotas can change. To select a different available model, supply its OpenRouter identifier:
+
+```powershell
+.\Source\configure_openrouter.ps1 -Model "provider/model-id"
+```
+
+For models whose identifiers end in `:free`, the application enforces zero-price routing. Provider errors are shown rather than replaced with fabricated model answers.
+
+### Explore the graph without an LLM
+
+After installing the dependencies, run:
+
+```powershell
+.\.venv\Scripts\python.exe -B -m uvicorn App.main:app --host 127.0.0.1 --port 8000
+```
+
+The graph explorer, query lab, reasoning paths, and saved evaluation results work without a model. Generated chat explanations require a configured and available LLM.
+
+### Optional local model
+
+Model weights and the inference runtime are deliberately not included in the ZIP. To download the local Qwen model and verified Windows runtime, run:
+
+```powershell
+.\.venv\Scripts\python.exe -B Source/setup_local_llm.py
+.\Source\start_iteration2.ps1 -LocalModel
+```
+
+This needs an initial internet download and several gigabytes of storage. The launcher runs the model locally on port 8091 and the application on port 8000. Subsequent local generation does not require an API key. The `--small` setup option selects the smaller supported model.
+
+## 3. Understand the ontology and knowledge graph
+
+The ontology defines the vocabulary and logical relationships. It contains **17 classes, 11 object properties, and 25 datatype properties**. Classes describe things such as compounds, measurements, assays, targets, organisms, datasets, publications, and molecular-property profiles.
+
+Object properties connect resources. Datatype properties hold values such as molecular weight, assay type, endpoint, measurement value, units, publication year, and source identifiers.
+
+An RDF triple is a **subject–predicate–object** statement. For example, a compound can have a measurement, that measurement can belong to an assay, and the assay can be reported in a publication. The transformation code creates resource identifiers, converts source fields into typed values, and writes these relationships to Turtle files.
+
+| File | Purpose |
+| --- | --- |
+| `Ontology/neurolead.owl` | Ontology for inspection in Protégé. |
+| `Ontology/neurolead.ttl` | The ontology in Turtle syntax, also used by the application. |
+| `Ontology/shapes.ttl` | SHACL shapes for validating the data structure. |
+| `RDF_Knowledge_Graph/instances.ttl` | Statements about the imported records. |
+| `RDF_Knowledge_Graph/explicit_combined.ttl` | The ontology and explicit instance statements: 35,963 triples. |
+| `RDF_Knowledge_Graph/inferred_only.ttl` | Additional statements produced by the local OWL RL closure. |
+| `RDF_Knowledge_Graph/reasoned_combined.ttl` | Explicit statements together with the precomputed reasoning closure. |
+
+The application reads the supplied RDF files using RDFLib. GraphDB is optional for running the application. Inference includes class membership through subclass relationships, broader relationships through subproperties, and supported property-chain conclusions. These are logical consequences of the supplied ontology and evidence, not new experimental findings.
+
+Property characteristics and consistency checks are documented in `Report/property_characteristics.md`. The files in `Ontology/Reasoner_Tests` are isolated synthetic examples, including deliberately inconsistent cases. Their saved HermiT outputs are in `Results/Reasoner`. They must remain separate from the scientific graph.
+
+## 4. What was completed in each iteration
+
+**Iteration 1:** archived and checked the source data; designed the ontology; transformed records into RDF; added SHACL validation and OWL reasoning; implemented 15 competency queries; checked query results locally and in GraphDB; and prepared diagrams, reasoner examples, and the Iteration 1 report.
+
+**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. The ZIP contains the implementation and recorded results. The supplied PDF is the **Iteration 1 report**, not an Iteration 2 report.
+
+## 5. How a question is answered
+
+1. The user asks a BACE1 research question.
+2. The planner recognizes a supported operation, record identifier, follow-up, or numerical filter. It selects a query template or entity lookup; it does not execute SPARQL invented by the LLM.
+3. The application runs the query against the graph at question time. Saved evaluation answers are not used as chat responses.
+4. For supported evidence paths, relation-constrained breadth-first traversal follows explicit graph edges and retains intermediate resources. Schema-based inference proofs are shown separately.
+5. Retrieved facts, relevant paths, and evidence identifiers are supplied to the LLM.
+6. The interface displays the generated explanation alongside the query, results, and evidence. Citation checks flag invalid references, but they are not a complete guarantee of factual accuracy.
+
+For example, this is a three-hop publication path:
+
+```text
+Compound -> Measurement -> Assay -> Publication
+```
+
+There are three relationship edges, so it is called three-hop reasoning. In the app, trace `CHEMBL39451` to inspect a verified example. A missing link means that the archived graph does not supply that evidence; it does not prove that the evidence does not exist elsewhere.
+
+## 6. What to demonstrate to someone else
+
+| Application view | What to show |
+| --- | --- |
+| Research chat | Choose LLM only or KG + RAG, ask a supported question, then inspect the answer and any retrieved evidence. |
+| Graph explorer | Search for `CHEMBL39451`, inspect its properties, and follow its publication path. |
+| Query lab | Run one of Q01–Q15. Compare Q09 with inference disabled and enabled to demonstrate inferred compound membership. |
+| Evaluation | Expand a recorded question to compare the actual LLM-only and graph-grounded answers and their rubric checks. |
+| How to use | Follow the mode explanations, prepared comparison question, evidence workflow, and three-hop demonstration. |
+| Project & sources | Explain the method, dataset scope, and research references. |
+
+Both chat modes use the same configured model. LLM only receives no graph context; KG + RAG receives retrieved graph facts and paths. Ask the same question in both modes to compare them. The evidence inspector provides Evidence, SPARQL, and Context tabs, including on compact screens.
+
+Useful chat examples:
+
+- `Find compounds with pIC50 above 7 and MW under 400`
+- `Trace publication evidence for CHEMBL39451`
+- `Which observations lack assay provenance in the imported graph?`
+- `Which pairs of exact positive IC50 observations for the same compound in the same assay have different values?`
+
+The first question returns **101 matching records** for the supplied graph and supported default property constraints. The planner supports a defined set of domain operations; it is not an unrestricted question-answering system. Clinical questions and unknown identifiers are treated as evidence limitations.
+
+## 7. Tests, evaluation, and saved evidence
+
+Run the tests from the project folder:
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m unittest discover -s Tests -v
+```
+
+The verified implementation has **23 passing tests**. They cover the original query results, changed thresholds, entity lookup, evidence paths, inference, negative controls, API validation, model-response checks, answer-mode context isolation, and hosted evaluation restrictions. These tests do not require a live LLM.
+
+With a working LLM configuration, run a new paired experiment using:
+
+```powershell
 .\.venv\Scripts\python.exe -B Source/evaluate_iteration2.py
 ```
 
-The evaluation executes the same 10 original questions with and without graph context using the same model, temperature, seed and output budget. It saves both actual answers, prompts, expected graph facts, rubric checks, citations and settings under `Results/Iteration2`. CSV columns follow the Iteration 2 brief. Inspect the raw answers: automatic fact-summary checks are not exhaustive semantic grading or a guarantee against hallucinations.
+This makes real model requests and writes new results under `Results/Iteration2`. It compares the same ten questions using the same model and generation settings, once without graph context and once with retrieved graph context.
 
-Multi-hop validation compares independent relation-constrained traversal against the original Q03, Q04, Q05 and Q14 results and tests removal of a supporting edge. The explainability output includes at least three real generated answers with retrieved evidence. Research references and how they informed the implementation are in `App/references.json` and the application's Project & sources view. This implementation uses controlled relation planning; it does not claim to reproduce a trained RoG model.
+| Result file | What it contains |
+| --- | --- |
+| `Results/Iteration2/evaluation.csv` | A compact comparison of the ten questions. |
+| `Results/Iteration2/evaluation.json` | Actual answers, prompts, expected facts, scoring checks, model settings, and graph fingerprint. |
+| `Results/Iteration2/explainability_examples.json` | Three recorded generated answers with retrieved evidence and paths. |
+| `Results/Iteration2/reasoning_validation.json` | Independent path checks against Q03, Q04, Q05, and Q14, including a removed-edge negative control. |
 
-The Iteration 2 report, team GitHub contribution/access requirements, and externally hosted recorded demonstration are separate submission tasks described in `KRR_Iteration_2_29_November.docx`. No report or submission archive is generated by the application.
+In the included hosted-model experiment, the disclosed automatic fact-summary rubric scored **1/10 LLM-only** and **10/10 graph-grounded**. Most baseline failures were abstentions. These scores apply to that recorded model and snapshot; they are not a general accuracy claim or exhaustive human grading.
 
----
+The Vercel version displays the recorded evaluation and allows downloads. New comparison runs are disabled there because the current runner uses local files and an in-process background thread. Run new comparisons on your own local installation.
 
-# NeuroLead — Iteration 1
+## 8. Folder guide
 
-Knowledge-grounded reasoning for neurological drug discovery, using BACE1 compound evidence.
+| Folder | Contents |
+| --- | --- |
+| `App` | FastAPI routes, configuration, graph access, question planning, LLM calls, evaluation logic, and browser interface. |
+| `Source` | Data download and transformation scripts, verification tools, model setup, and launchers. |
+| `Dataset` | Archived source records and a checksum manifest. |
+| `Ontology` | Schema, validation shapes, and isolated reasoner tests. |
+| `RDF_Knowledge_Graph` | Explicit and reasoned RDF files. |
+| `SPARQL_Queries` | Fifteen executable competency queries. |
+| `GraphDB` | Repository configuration using OWL2-RL. |
+| `Results` | Saved query outputs, data checks, inference checks, consistency-test evidence, and Iteration 2 evaluation results. |
+| `Tests` | Automated implementation tests. |
+| `Visualization` | Project diagrams and original screenshots. |
+| `Report` | Iteration 1 PDF, competency mapping, transformation explanations, references, and demonstration guidance. The application requires `competency_questions.csv`. |
 
-Team: krr-42-neurolead | Section: AI-C  
-Muhammad Ahmed (24i-2536) and Muzzammil Yasin (24i-0115)
+Within `App`, start with `main.py` for the API, `graph.py` for graph access and path tracing, `retrieval.py` for question planning and retrieval, `llm.py` for generation and response checks, and `evaluation.py` for the paired experiment. The interface is in `App/static` and needs no separate Node build.
 
-## Files
+## 9. Optional Iteration 1 tools
 
-- `Dataset`: original BACE CSV, ChEMBL JSON records and source checksum manifest.
-- `Ontology`: OWL and Turtle schema, SHACL shapes and separate synthetic reasoner tests.
-- `RDF_Knowledge_Graph`: instances, combined explicit graph and local reasoning outputs.
-- `SPARQL_Queries`: 15 executable queries, Q01–Q15.
-- `Results`: query outputs, inference checks, SHACL validation and HermiT results.
-- `Visualization`: knowledge graph diagrams and original project screenshots.
-- `GraphDB`: OWL2-RL repository configuration.
-- `Source`: data transformation, querying, validation and reasoner code.
-- `Report`: final PDF, competency-question mapping, data transformation, inference examples and references.
-
-The ontology has 17 classes, 11 object properties and 25 datatype properties. The combined explicit graph contains 35,963 triples, including 35,719 instance triples.
-
-## Python setup and offline rebuild
-
-Use Python 3.11 or newer. From the extracted submission folder on Windows:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe Source/build_iteration1.py
-```
-
-On macOS or Linux, use `.venv/bin/python` in place of `.\venv\Scripts\python.exe`.
-
-The build verifies source checksums, creates the ontology and RDF, computes OWL RL inference, validates SHACL, runs all 15 queries and generates graph visualizations. The archived data is sufficient for an offline rebuild after dependencies are installed. The final PDF is supplied separately and is not regenerated by the build.
-
-## GraphDB import and queries
-
-Install GraphDB and start its Workbench. Use the URL shown by your installation; the examples below use `http://localhost:7200`.
-
-1. Create the repository by importing `GraphDB/neurolead-config.ttl` under Setup > Repositories. Its ID is `neurolead-iteration1-owlrl` and its ruleset is `owl2-rl`.
-2. Select that repository and import **only** `RDF_Knowledge_Graph/explicit_combined.ttl` as Turtle into the default graph.
-3. Open a query from `SPARQL_Queries` in the SPARQL editor and run it with inferred statements enabled. Saved results are under `Results/GraphDB`.
-
-Alternatively, the verification script creates and imports into a fresh repository, then runs all queries:
+To rebuild the graph and validation outputs from the archived data:
 
 ```powershell
-.\.venv\Scripts\python.exe Source/verify_graphdb.py --url http://localhost:7200
+.\.venv\Scripts\python.exe -B Source/build_iteration1.py
 ```
 
-For an already imported repository, use:
+This regenerates the derived files; it is not needed just to run the app. The archived data is sufficient after Python dependencies are installed.
 
-```powershell
-.\.venv\Scripts\python.exe Source/verify_graphdb.py --url http://localhost:7200 --verify-only
-.\.venv\Scripts\python.exe Source/validate_submission.py
-```
+For GraphDB, create the repository from `GraphDB/neurolead-config.ttl`, select `neurolead-iteration1-owlrl`, and import **only `RDF_Knowledge_Graph/explicit_combined.ttl`** as Turtle into the default graph. Enable inferred results when running the supplied queries. Do not import the precomputed closure or synthetic negative-test ontologies into that repository.
 
-The script refuses to import into a nonempty repository. Do not import `inferred_only.ttl`, `reasoned_combined.ttl` or the synthetic `Reasoner_Tests` into the demonstration repository. Inference checks compare the same conclusion with inference disabled and enabled.
+To inspect the schema, open `Ontology/neurolead.owl` in Protégé. To reproduce the saved HermiT checks, use the installed Protégé/HermiT and Java paths with `Source/audit_properties.py`; its `--help` option lists the arguments. Protégé, GraphDB, and Java installations are not included in the ZIP.
 
-`Source/start_graphdb.ps1` is an optional Windows launcher for an installed GraphDB Desktop runtime. It defaults to port 7201 and stores local repository data under `.runtime/graphdb_property_audit`. When using it, pass `--url http://localhost:7201` to the verification script. Runtime database files and software installations are not part of the submission.
+## 10. Hosting and files excluded from this archive
 
-## Ontology and HermiT checks
+Vercel uses `pyproject.toml` to find `App.main:app` and install the runtime dependencies. `.python-version` pins Python 3.13; `vercel.json` sets the function duration. The deployment uses the bundled RDF graph, so the original laptop and GraphDB do not need to stay running.
 
-Open `Ontology/neurolead.owl` in Protégé to inspect the classes, relationships and constraints. For isolated consistency tests, open one file from `Ontology/Reasoner_Tests` and run HermiT. The inconsistent test ontologies are deliberate negative cases; the production graph is consistent.
+Hosted generation needs a server-side OpenRouter key. Set `NEUROLEAD_LLM_URL`, `NEUROLEAD_MODEL`, and the secret `NEUROLEAD_LLM_API_KEY` in Vercel. The key is never a browser setting and must not be added to source files.
 
-To reproduce all seven saved checks, use Protégé 5.6.9 with HermiT 1.4.3.456 and a Java 17 or newer runtime. Supply your installation paths:
-
-```powershell
-.\.venv\Scripts\python.exe Source/audit_properties.py --protege "path/to/Protege-5.6.9" --java "path/to/java.exe"
-```
-
-The helper extracts bundled reasoner dependencies into `.runtime/hermit_libs` and writes results under `Results/Reasoner`. It does not update the scientific GraphDB repository.
-
-## Evidence and interpretation
-
-`Report/competency_questions.csv` maps each question to graph entities, paths and rules. `Report/inference_examples.md` shows four explicit-facts → schema → inferred-fact proofs. The report explains the workflow, results and equal member contributions.
-
-Activity thresholds are research filters. They do not establish clinical efficacy, safety or drug approval. BACE and ChEMBL identities remain separate, and missing links describe only this archived snapshot. Dataset attribution and licensing are in `Report/references.md`.
+The archive excludes API keys, local configuration, virtual environments, downloaded model weights, caches, temporary files, previous ZIPs, and Git history. Keep the included folder structure when extracting: the application resolves its datasets, queries, and evidence files relative to the project root.
