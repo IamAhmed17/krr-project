@@ -4,14 +4,20 @@ NeuroLead is a research application for exploring BACE1 compound evidence. It co
 
 Team: **krr-42-neurolead**, Section **AI-C**
 
-| Member | Roll number |
-| --- | --- |
-| Muhammad Ahmed | 24i-2536 |
-| Muzzammil Yasin | 24i-0115 |
+| Member | Roll number | GitHub |
+| --- | --- | --- |
+| Muhammad Ahmed | 24i-2536 | IamAhmed17 |
+| Muzzammil Yasin | 24i-0115 | muzzammilyasin |
 
 Repository: https://github.com/IamAhmed17/krr-project
 
 Hosted application: https://neurolead-topaz.vercel.app
+
+Final report: [Consolidated project report](Report/NeuroLead_Consolidated_Project_Report.pdf)
+
+Demonstration video (2:35): [Watch on Google Drive](https://drive.google.com/file/d/1lgbq8xX-hQlMTyV4potsFrsW7wsll4GG/view?usp=sharing)
+
+Submitted implementation: [`8f7a90ba34eadbf0ac68ffafef3af8997f97eddb`](https://github.com/IamAhmed17/krr-project/commit/8f7a90ba34eadbf0ac68ffafef3af8997f97eddb). Subsequent report and repository-cleanup commits do not change the implementation.
 
 ## 1. What the project does
 
@@ -26,9 +32,11 @@ The two sources keep separate compound identities. The implementation does not a
 
 ## 2. Run the application on Windows
 
-Use **Python 3.13**, which is the version used for the tested implementation and Vercel configuration. Extract the ZIP, open PowerShell in the extracted project folder, and run:
+Use **Python 3.13**, which is the version used for the tested implementation and Vercel configuration. In PowerShell, choose the parent directory where you want the project, then run:
 
 ```powershell
+git clone https://github.com/IamAhmed17/krr-project.git
+cd krr-project
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-iteration2.txt
 ```
@@ -40,7 +48,7 @@ python -m venv .venv
 .\Source\start_iteration2.ps1 -ExternalModel
 ```
 
-The configuration script asks for your key with hidden input. It creates a local `config.toml` and stores the key using Windows user-bound encryption under `.runtime/credentials`. These files are excluded from Git and are not included in this ZIP. Each person must configure their own key on their own computer.
+The configuration script asks for your key with hidden input. It creates a local `config.toml` and stores the key using Windows user-bound encryption under `.runtime/credentials`. These files are excluded from Git. Each person must configure their own key on their own computer.
 
 Open **http://127.0.0.1:8000** and leave the application terminal running. Stop it with **Ctrl+C** when finished.
 
@@ -64,7 +72,7 @@ The ontology browser, graph explorer, query lab, reasoning paths, and saved eval
 
 ### Optional local model
 
-Model weights and the inference runtime are deliberately not included in the ZIP. To download the local Qwen model and verified Windows runtime, run:
+Model weights and the inference runtime are not stored in the repository. To download the local Qwen model and verified Windows runtime, run:
 
 ```powershell
 .\.venv\Scripts\python.exe -B Source/setup_local_llm.py
@@ -101,7 +109,7 @@ Property characteristics and consistency checks are documented in `Report/proper
 
 **Iteration 1:** archived and checked the source data; designed the ontology; transformed records into RDF; added SHACL validation and OWL reasoning; implemented 15 competency queries; checked query results locally and in GraphDB; and prepared diagrams, reasoner examples, and the Iteration 1 report.
 
-**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. This repository includes the implementation and recorded results. The [consolidated report](Report/NeuroLead_Consolidated_Project_Report.pdf) covers both iterations. The [original Iteration 1 report](Report/NeuroLead_Iteration1_Report.pdf) is also available.
+**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. This repository includes the implementation and recorded results. The [consolidated report](Report/NeuroLead_Consolidated_Project_Report.pdf) covers both iterations and is the final submission report.
 
 ## 5. How a question is answered
 
@@ -186,7 +194,7 @@ The Vercel version displays the recorded evaluation and allows downloads. New co
 | `Results` | Saved query outputs, data checks, inference checks, consistency-test evidence, and Iteration 2 evaluation results. |
 | `Tests` | Automated implementation tests. |
 | `Visualization` | Project diagrams, original screenshots, and [Iteration 2 screenshots](Visualization/screenshots/iteration2). |
-| `Report` | Consolidated report, original Iteration 1 PDF, competency mapping, transformation explanations, references, and the [demo script](Report/NeuroLead_Video_Demo_Script.md). The application requires `competency_questions.csv`. |
+| `Report` | Final consolidated report, competency mapping, transformation explanations, inference examples and references. The application requires `competency_questions.csv`. |
 
 Within `App`, start with `main.py` for the API, `graph.py` for graph access and path tracing, `ontology.py` for the read-only schema catalogue, `retrieval.py` for question planning and retrieval, `llm.py` for generation and response checks, and `evaluation.py` for the paired experiment. The interface is in `App/static` and needs no separate Node build.
 
@@ -202,32 +210,12 @@ This regenerates the derived files; it is not needed just to run the app. The ar
 
 For GraphDB, create the repository from `GraphDB/neurolead-config.ttl`, select `neurolead-iteration1-owlrl`, and import **only `RDF_Knowledge_Graph/explicit_combined.ttl`** as Turtle into the default graph. Enable inferred results when running the supplied queries. Do not import the precomputed closure or synthetic negative-test ontologies into that repository.
 
-To inspect the schema, open `Ontology/neurolead.owl` in Protégé. To reproduce the saved HermiT checks, use the installed Protégé/HermiT and Java paths with `Source/audit_properties.py`; its `--help` option lists the arguments. Protégé, GraphDB, and Java installations are not included in the ZIP.
+To inspect the schema, open `Ontology/neurolead.owl` in Protégé. To reproduce the saved HermiT checks, use the installed Protégé/HermiT and Java paths with `Source/audit_properties.py`; its `--help` option lists the arguments. Protégé, GraphDB, and Java are separate local prerequisites for these optional checks.
 
-## 10. Hosting and files excluded from this archive
+## 10. Hosting and local configuration
 
 Vercel uses `pyproject.toml` to find `App.main:app` and install the runtime dependencies. `.python-version` pins Python 3.13; `vercel.json` sets the function duration. The deployment uses the bundled RDF graph, so the original laptop and GraphDB do not need to stay running.
 
 Hosted generation needs a server-side OpenRouter key. Set `NEUROLEAD_LLM_URL`, `NEUROLEAD_MODEL`, and the secret `NEUROLEAD_LLM_API_KEY` in Vercel. The key is never a browser setting and must not be added to source files.
 
-The archive excludes API keys, local configuration, virtual environments, downloaded model weights, caches, temporary files, previous ZIPs, and Git history. Keep the included folder structure when extracting: the application resolves its datasets, queries, and evidence files relative to the project root.
-
-## 11. Review and upload this version
-
-Use an existing clone of the shared GitHub repository, or clone it first:
-
-```powershell
-git clone https://github.com/IamAhmed17/krr-project.git
-```
-
-Copy the contents of the extracted submission folder into that clone. Keep the clone's `.git` directory so the existing commit history is preserved. Do not initialize a separate repository from the ZIP. Install the dependencies, run the tests above, open the application, and review the changes with `git status` and `git diff`.
-
-After reviewing and testing the changes, commit from your own GitHub account:
-
-```powershell
-git add App Tests README.md Report Visualization
-git commit -m "Add ontology browser and consolidated project report"
-git push origin main
-```
-
-The connected Vercel project deploys pushes to `main`. The hosted OpenRouter secret stays in Vercel and is not part of this archive.
+API keys, local configuration, virtual environments, downloaded model weights, caches, temporary files and submission ZIPs are excluded from version control. Preserve the folder structure: the application resolves datasets, queries and evidence files relative to the project root. The shared repository retains the project commit history.
