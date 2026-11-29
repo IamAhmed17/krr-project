@@ -151,6 +151,8 @@ Useful chat examples:
 
 The first question returns **101 matching records** for the supplied graph and supported default property constraints. The planner supports a defined set of domain operations; it is not an unrestricted question-answering system. Clinical questions and unknown identifiers are treated as evidence limitations.
 
+CQ01, CQ02, CQ03, CQ12 and CQ15 now ask broader conceptual questions. Both modes can give a general explanation; KG + RAG additionally supplies an actual graph illustration. The existing SPARQL operations and default example thresholds are unchanged. General-concept checks are the same in both modes, while graph-example checks are reported separately. The saved 27 November experiment and formal report retain the earlier question wording and scores until a new paired run and report revision are prepared.
+
 ## 7. Tests, evaluation, and saved evidence
 
 Run the tests from the project folder:
@@ -159,7 +161,7 @@ Run the tests from the project folder:
 .\.venv\Scripts\python.exe -B -m unittest discover -s Tests -v
 ```
 
-The verified implementation has **25 passing tests**. They cover the original query results, changed thresholds, entity lookup, evidence paths, inference, negative controls, API validation, model-response checks, answer-mode context isolation, hosted evaluation restrictions, and ontology metadata and downloads. These tests do not require a live LLM.
+The verified implementation has **30 passing tests**. They cover the original query results, changed thresholds, entity lookup, evidence paths, inference, negative controls, API validation, model-response checks, answer-mode context isolation, hosted evaluation restrictions, and ontology metadata and downloads. These tests do not require a live LLM.
 
 With a working LLM configuration, run a new paired experiment using:
 

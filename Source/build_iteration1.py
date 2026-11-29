@@ -382,6 +382,13 @@ QUESTION_SPECS = [('01',
   'Measurement; endpoint; standardValue; standardRelation; standardUnits; activityComment',
   'Measurement superclass typing; scoped absence')]
 
+# Keep the graph operation and its executable query stable while broadening five CQs.
+GRAPH_QUESTION_LABELS = {spec[0]: spec[1] for spec in QUESTION_SPECS}
+sys.path.insert(0, str(ROOT))
+from App.competency import REVISIONS
+QUESTION_SPECS = [(ident, REVISIONS[int(ident)]['question'], REVISIONS[int(ident)]['category'], model, rule)
+                  if int(ident) in REVISIONS else (ident, question, category, model, rule)
+                  for ident, question, category, model, rule in QUESTION_SPECS]
 QUESTIONS = [(*spec, QUERY_BODIES[spec[0]]) for spec in QUESTION_SPECS]
 
 
@@ -395,7 +402,7 @@ def queries(explicit, closure):
     mapping=[]; summaries=[]
     for ident, question, category, model, rule, body in QUESTIONS:
         slide_refs=', '.join(map(str,LECTURE_SLIDES[ident]))
-        header=f'# Q{ident}: {question}\n# Lecture slides: {slide_refs}. See Report/query_lecture_alignment.md.\n'
+        header=f'# Q{ident}: {GRAPH_QUESTION_LABELS[ident]}\n# Lecture slides: {slide_refs}. See Report/query_lecture_alignment.md.\n'
         prefixes='PREFIX nl: <https://w3id.org/neurolead/schema#>\n'
         if 'rdfs:' in body:
             prefixes+='PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n'
@@ -416,6 +423,9 @@ def queries(explicit, closure):
     md='# Competency questions and knowledge graph mapping\n\nEach CQ has an executable query and saved CSV and SPARQL JSON results. The local default is the OWL RL closure; GraphDB uses its OWL2 RL ruleset. Questions about missing facts refer only to the imported snapshot.\n\n'
     for m in mapping:
         md+=f"## {m['id']}\n\n{m['question']}\n\n- Category: {m['category']}\n- Model/path: {m['kg_mapping']}\n- Rule/schema: {m['reasoning']}\n- Executable query: SPARQL_Queries/{m['query']}\n\n"
+    for number, revision in REVISIONS.items():
+        marker=f'- Executable query: SPARQL_Queries/Q{number:02}.rq'
+        md=md.replace(marker, marker+'\n- Graph illustration scope: '+revision['graph_scope'])
     write('Report/competency_questions.md',md)
     return summaries
 

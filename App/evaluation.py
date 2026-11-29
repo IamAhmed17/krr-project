@@ -13,6 +13,7 @@ import threading
 from rdflib import URIRef
 from .config import ROOT
 from .graph import N, E, short
+from .competency import concept_checks, conceptual_contradictions, EXPECTED_CONCEPTS
 
 OUT = ROOT / 'Results' / 'Iteration2'
 SELECTED = [1, 2, 3, 5, 6, 7, 9, 10, 12, 15]
@@ -24,6 +25,8 @@ def contains_number(text, number):
 
 
 def rubric(i, retrieval):
+    if retrieval.get('plan', {}).get('conceptual'):
+        return concept_checks(i)
     rows = retrieval['rows']
     checks = []
     if i == 1:
@@ -57,21 +60,43 @@ def assess(generation, checks, retrieval=None):
     for item in checks:
         if item['kind'] == 'number':
             ok = contains_number(text, item['value'])
+        elif item['kind'] == 'concept_text':
+            ok = any(bool(re.search(r'\b' + re.escape(v) + r'\b', text, re.I)) if len(v) <= 3
+                     else v.lower() in text.lower() for v in item['values'])
         else:
             ok = any(v.lower() in text.lower() for v in item['values'])
         results.append({**item, 'passed': ok})
     abstained = bool(re.search(r"(?:do not|don't|cannot|can't) (?:know|determine|establish|access|provide)|insufficient|not enough evidence|no access", text, re.I))
     invalid = bool(generation['invalid_evidence_ids'] or generation['unsupported_entities'] or generation.get('unsupported_numbers'))
     contradictions = []
+    conceptual = bool(checks and checks[0].get('scope') == 'concept')
+    if conceptual:
+        contradictions.extend(conceptual_contradictions(checks[0]['question_number'], text))
     if retrieval and retrieval['plan']['cq'] == 10:
         count = retrieval['rows'][0]['count']
         if re.search(re.escape(str(count)) + r'\s+(?:different\s+)?targets?', text, re.I):
             contradictions.append('An observation count was described as a number of targets.')
     correct = bool(results) and all(x['passed'] for x in results) and not invalid and not contradictions
     evidence = bool(retrieval and generation['evidence_ids'] and not generation['invalid_evidence_ids'])
-    return {'correct': correct, 'evidence_available': evidence, 'abstained': abstained,
+    result = {'correct': correct, 'evidence_available': evidence, 'abstained': abstained,
             'unsupported_or_incorrect_answer': not correct and not abstained,
             'checks': results, 'contradictions': contradictions, 'assessment_method': 'Automatic fact-summary rubric; inspect raw answers for additional unsupported claims.'}
+    if conceptual:
+        result.update(scope='concept', assessment_method='Same general-concept keyword checks for both modes; graph application checked separately. Not exhaustive scientific grading.')
+        if retrieval:
+            number = checks[0]['question_number']
+            graph_retrieval = {**retrieval, 'plan': {**retrieval['plan'], 'conceptual': False}}
+            graph_audit = assess(generation, rubric(number, graph_retrieval), graph_retrieval)
+            examples = retrieval['rows'][:3]
+            key = {1: 'target', 2: 'compound', 3: 'compound', 12: 'compound', 15: 'measurement'}[number]
+            identifiers = [short(row[key]) for row in examples if key in row]
+            graph_checks = graph_audit['checks'] + [
+                {'label': 'Actual graph example identified', 'passed': any(x.lower() in text.lower() for x in identifiers)},
+                {'label': 'Retrieved graph evidence cited', 'passed': evidence},
+            ]
+            result['graph_application_checks'] = graph_checks
+            result['graph_application_correct'] = graph_audit['correct'] and all(x['passed'] for x in graph_checks)
+    return result
 
 
 def write_json(path, value):
@@ -89,7 +114,15 @@ class Evaluator:
 
     def latest(self):
         path = OUT / 'evaluation.json'
-        return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+        if not path.exists():
+            return None
+        result = json.loads(path.read_text(encoding='utf-8'))
+        result['question_set_current'] = all(
+            item['question'] == self.retriever.cqs[int(item['cq'][-2:])]['question']
+            for item in result['items'])
+        if not result['question_set_current']:
+            result['question_set_note'] = 'Historical comparison: five competency questions now have broader wording. These saved answers and scores belong to the earlier questions; a new paired run is needed for the revised set.'
+        return result
 
     def run(self):
         if not self.lock.acquire(blocking=False):
@@ -110,6 +143,8 @@ class Evaluator:
                         'rubric': checks, 'llm_only': a, 'kg_grounded': b,
                         'assessment_a': assess(a, checks), 'assessment_b': assess(b, checks, retrieval),
                         'retrieval': retrieval}
+                if retrieval['plan'].get('conceptual'):
+                    item['expected_answer'] = {**retrieval['facts'], 'general_concept': EXPECTED_CONCEPTS[i]}
                 items.append(item)
                 self.progress['completed'] = index + 1
                 write_json(OUT / 'evaluation_progress.json', {'completed': len(items), 'items': items})
@@ -129,6 +164,9 @@ class Evaluator:
                       'limitations': ['Single deterministic run per question; results apply to this model and snapshot.',
                                      'Correctness checks exact summary facts and representative identifiers, not exhaustive semantic equivalence.',
                                      'Citation availability does not establish that every generated claim is supported; raw outputs require review.'], 'items': items}
+            if any(x['retrieval']['plan'].get('conceptual') for x in items):
+                result['evaluation_version'] = 'broader-cqs-v1'
+                result['scoring_note'] = 'Five questions use identical general-concept checks for both modes. Their graph examples are assessed separately. The other five retain their graph-specific checks. Scores are not directly comparable with the earlier question set.'
             manifest = ROOT / '.runtime/llm/model_manifest.json'
             if manifest.exists() and self.llm.settings.llm_url.startswith('http://127.0.0.1:8091'):
                 result['local_model_manifest'] = json.loads(manifest.read_text(encoding='utf-8'))
@@ -143,7 +181,10 @@ class Evaluator:
                 writer.writeheader()
                 for x in items:
                     yn = lambda value: 'Yes' if value else 'No'
-                    writer.writerow(dict(zip(fields, [x['cq'] + ': ' + x['question'], ' '.join(x['retrieval'].get('readable_facts', [json.dumps(x['expected_answer'], ensure_ascii=False)])),
+                    expected = ' '.join(x['retrieval'].get('readable_facts', [json.dumps(x['expected_answer'], ensure_ascii=False)]))
+                    if x['retrieval']['plan'].get('conceptual'):
+                        expected = 'General concept: ' + x['expected_answer']['general_concept'] + ' Graph illustration: ' + expected
+                    writer.writerow(dict(zip(fields, [x['cq'] + ': ' + x['question'], expected,
                                                        x['llm_only']['answer'], x['kg_grounded']['answer'],
                                                        yn(x['assessment_a']['correct']) + ' / ' + yn(x['assessment_b']['correct']),
                                                        yn(x['assessment_a']['evidence_available']) + ' / ' + yn(x['assessment_b']['evidence_available'])])))

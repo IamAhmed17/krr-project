@@ -13,6 +13,7 @@ from rdflib import URIRef, Literal
 from rdflib.namespace import RDF
 from .config import ROOT
 from .graph import N, E, short
+from .competency import REVISIONS
 
 PREFIX = 'PREFIX nl: <https://w3id.org/neurolead/schema#>\n'
 TITLES = {
@@ -56,10 +57,13 @@ class Retriever:
         q = question.lower()
         for i, row in self.cqs.items():
             if normalized(question) == normalized(row['question']):
-                return {'cq': i, 'method': 'competency-question match'}
+                return {'cq': i, 'method': 'competency-question match',
+                        'conceptual': i in REVISIONS and row['question'] == REVISIONS[i]['question']}
         match = re.fullmatch(r'\s*(?:cq|q)[ -]?0?(\d{1,2})\s*', q)
         if match and int(match[1]) in self.cqs:
-            return {'cq': int(match[1]), 'method': 'query identifier'}
+            i = int(match[1])
+            return {'cq': i, 'method': 'query identifier',
+                    'conceptual': i in REVISIONS and self.cqs[i]['question'] == REVISIONS[i]['question']}
         if re.search(r'\b(cure|dosage|dose|prescri\w*|patient|side effects?|pregnan\w*)\b', q):
             return {'cq': None, 'reason': 'The graph contains research observations, not clinical evidence or prescribing information.'}
         ids = re.findall(r'CHEMBL\d+|BACE[_ -]\d+', question, re.I)
@@ -250,6 +254,8 @@ class Retriever:
         i = plan['cq']
         paths = self.traces(i, rows)
         facts = {'query': f'Q{i:02}' if i else 'entity', 'operation': TITLES.get(i, 'Entity details'), 'result_rows': len(rows)}
+        if plan.get('conceptual'):
+            facts['graph_scope'] = REVISIONS[i]['graph_scope']
         if i in [2, 3, 4, 12, 14]:
             facts['distinct_compound_records'] = len({r['compound'] for r in rows if 'compound' in r})
         if i == 2:
@@ -289,6 +295,8 @@ class Retriever:
                              'conclusion': path.get('conclusion'), 'source': 'Explicit graph edges; schema edges are shown for inheritance proofs.', 'file': 'RDF_Knowledge_Graph/explicit_combined.ttl'})
         context_evidence = [{k: e[k] for k in ['id', 'title', 'kind', 'facts']} for e in evidence]
         readable = self.readable_facts(i, rows, facts)
+        if plan.get('conceptual'):
+            readable.insert(0, 'GRAPH ILLUSTRATION SCOPE: ' + REVISIONS[i]['graph_scope'])
         structured = 'STRUCTURED EVIDENCE AND PATHS:\n' + json.dumps(context_evidence, ensure_ascii=False, indent=1)
         readable_block = '\n\nVERIFIED QUERY FACTS [E1]:\n' + '\n'.join('- ' + line for line in readable)
         # Entity details can contain many long descriptions; retain complete evidence in

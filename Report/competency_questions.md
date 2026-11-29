@@ -1,33 +1,36 @@
 # Competency questions and knowledge graph mapping
 
-Each CQ has an executable query and saved CSV and SPARQL JSON results. The local default is the OWL RL closure; GraphDB uses its OWL2 RL ruleset. Questions about missing facts refer only to the imported snapshot.
+Each CQ has an executable query and saved CSV and SPARQL JSON results. The local default is the OWL RL closure; GraphDB uses its OWL2 RL ruleset. Questions about missing facts refer only to the imported snapshot. CQ01, CQ02, CQ03, CQ12 and CQ15 now ask for a general concept explanation; the existing queries provide separately assessed graph illustrations. The other ten questions are unchanged.
 
 ## CQ01
 
-Which biological target and organism are represented?
+What is a biological target, and what does it mean that BACE1 is a human protein target?
 
-- Category: Basic
+- Category: Concept explanation; Target and organism
 - Model/path: ProteinTarget > Target; inOrganism > Organism
 - Rule/schema: None
 - Executable query: SPARQL_Queries/Q01.rq
+- Graph illustration scope: Q01 illustrates the explanation with the target and organism represented in the archive.
 
 ## CQ02
 
-Which BACE compounds have pIC50 >= 6, MW <= 500, ALogP <= 5, HBA <= 10 and HBD <= 5?
+How can potency and molecular properties help researchers shortlist BACE1 compounds for further investigation?
 
-- Category: Filtering; KG-specific
+- Category: Concept explanation; Filtering; Graph illustration
 - Model/path: BACECompound; hasMeasurement/pIC50; hasPropertyProfile and descriptors
 - Rule/schema: BACECompound subclass inference
 - Executable query: SPARQL_Queries/Q02.rq
+- Graph illustration scope: Q02 is an illustration using project defaults: pIC50 >= 6, MW <= 500, ALogP <= 5, HBA <= 10 and HBD <= 5. The question itself does not prescribe these limits.
 
 ## CQ03
 
-Which ChEMBL compounds have exact IC50 <= 1000 nM and which assays and publications support those observations?
+Why should a compound's activity measurements be traced to its assay and publication before it is shortlisted?
 
-- Category: Multi-hop; Filtering
+- Category: Concept explanation; Multi-hop; Provenance
 - Model/path: Compound > hasMeasurement > IC50Measurement > measuredInAssay > Assay > reportedIn > Publication
 - Rule/schema: Compound superclass typing
 - Executable query: SPARQL_Queries/Q03.rq
+- Graph illustration scope: Q03 illustrates provenance using exact IC50 <= 1000 nM observations. This is the query default, not a limit specified by the broader question.
 
 ## CQ04
 
@@ -103,12 +106,13 @@ How many distinct compounds and observations are linked to each assay?
 
 ## CQ12
 
-Which pairs of exact positive IC50 observations for the same compound in the same assay have different values?
+How should researchers interpret different IC50 values reported for the same compound in the same assay?
 
-- Category: Filtering; Evidence audit
+- Category: Concept explanation; Filtering; Evidence audit
 - Model/path: Compound > two measurements; same measuredInAssay; ic50nM
 - Rule/schema: None; different values flag evidence for review, not a proven contradiction
 - Executable query: SPARQL_Queries/Q12.rq
+- Graph illustration scope: Q12 supplies actual pairs of different exact positive IC50 observations for the same compound and assay.
 
 ## CQ13
 
@@ -130,10 +134,11 @@ Which compounds link to publications dated 2004 or earlier through measurement a
 
 ## CQ15
 
-Which ChEMBL observations cannot be used as exact positive IC50 in nM, and what values or comments are available?
+Why should IC50, Ki and percentage inhibition results not be treated as interchangeable measurements?
 
-- Category: Missing evidence; OPTIONAL; KG-specific
+- Category: Concept explanation; Missing evidence; OPTIONAL
 - Model/path: Measurement; endpoint; standardValue; standardRelation; standardUnits; activityComment
 - Rule/schema: Measurement superclass typing; scoped absence
 - Executable query: SPARQL_Queries/Q15.rq
+- Graph illustration scope: Q15 illustrates the distinction with archived observations that do not qualify as exact positive IC50 in nM.
 

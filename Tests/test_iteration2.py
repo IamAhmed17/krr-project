@@ -16,6 +16,7 @@ from App.graph import KnowledgeGraph, N, E
 from App.retrieval import Retriever
 from App.llm import LLM
 from App.evaluation import validate_reasoning, rubric, assess
+from App.competency import REVISIONS
 
 
 def canonical(rows):
@@ -41,6 +42,57 @@ class GraphBehavior(unittest.TestCase):
                 payload = json.loads((ROOT / f'Results/GraphDB/Q{i:02}.json').read_text())
                 expected = [{k: v['value'] for k, v in row.items()} for row in payload['results']['bindings']]
                 self.assertEqual(canonical(result['rows']), canonical(expected))
+
+    def test_broader_questions_keep_the_graph_operation_and_disclose_its_scope(self):
+        for number, revision in REVISIONS.items():
+            with self.subTest(cq=number):
+                result = self.r.retrieve(revision['question'])
+                self.assertTrue(result['plan']['conceptual'])
+                self.assertEqual(result['plan']['cq'], number)
+                self.assertEqual(result['facts']['graph_scope'], revision['graph_scope'])
+                self.assertIn('GRAPH ILLUSTRATION SCOPE', result['context'])
+        narrow = self.r.retrieve('Find compounds with pIC50 above 7 and MW under 400')
+        self.assertFalse(narrow['plan'].get('conceptual', False))
+
+    def test_general_explanation_uses_the_same_checks_without_private_graph_counts(self):
+        retrieval = self.r.retrieve(REVISIONS[12]['question'])
+        generation = {'answer': 'Different IC50 values can reflect experimental variability. Review the assay conditions and repeat measurements; they do not automatically prove an error.',
+                      'evidence_ids': [], 'invalid_evidence_ids': [], 'unsupported_entities': [], 'unsupported_numbers': []}
+        checks = rubric(12, retrieval)
+        baseline = assess(generation, checks)
+        grounded = assess(generation, checks, retrieval)
+        self.assertTrue(baseline['correct'])
+        self.assertTrue(grounded['correct'])
+        self.assertEqual(baseline['checks'], grounded['checks'])
+        self.assertFalse(grounded['graph_application_correct'])
+
+    def test_concept_checks_reject_explicit_false_equivalences(self):
+        cases = {
+            12: 'Different IC50 values always prove an error, so review the experimental variability.',
+            15: 'IC50, Ki and percentage inhibition are all identical and interchangeable measurements with different names.',
+        }
+        for number, answer in cases.items():
+            retrieval = self.r.retrieve(REVISIONS[number]['question'])
+            generation = {'answer': answer, 'evidence_ids': [], 'invalid_evidence_ids': [], 'unsupported_entities': []}
+            assessment = assess(generation, rubric(number, retrieval))
+            self.assertFalse(assessment['correct'])
+            self.assertTrue(assessment['contradictions'])
+
+    def test_broader_generation_separates_general_background_from_graph_claims(self):
+        retrieval = self.r.retrieve(REVISIONS[15]['question'])
+        answer = ('IC50 is a concentration for half-maximal inhibition (50%); Ki is an inhibition constant, '
+                  'and percentage inhibition is a response at given conditions. They are different measurements. '
+                  'In this graph, 60 observations are excluded from exact IC50-in-nM comparison; measurement 100298 reports Inhibition 30.0 percent [E1].')
+        payload = {'choices': [{'message': {'content': json.dumps({'answer': answer, 'evidence_ids': ['E1']})}, 'finish_reason': 'stop'}]}
+        response = httpx.Response(200, json=payload, request=httpx.Request('POST', 'http://test/chat'))
+        with patch('App.llm.httpx.post', return_value=response) as post:
+            generation = LLM(Settings()).generate(retrieval['question'], retrieval)
+        system = post.call_args.kwargs['json']['messages'][0]['content']
+        self.assertIn('First answer the general biomedical concept', system)
+        self.assertNotIn('Use ONLY the supplied graph context', system)
+        self.assertEqual(generation['unsupported_numbers'], [])
+        self.assertTrue(generation['concept_checks_passed'])
+        self.assertTrue(generation['graph_application_correct'])
 
     def test_changed_thresholds_are_executed_and_match_independent_source_filter(self):
         import csv
@@ -170,6 +222,21 @@ class APIBehavior(unittest.TestCase):
         self.assertEqual(len(self.client.get('/api/catalog').json()), 15)
         result = self.client.get('/api/queries/Q09?infer=false').json()
         self.assertEqual(result['rows'][0]['count'], '0')
+
+    def test_previous_experiment_is_labelled_historical_after_question_revisions(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / 'evaluation.json').write_text(json.dumps({'items': [
+                {'cq': 'CQ-02', 'question': 'Which BACE compounds meet the original thresholds?'}
+            ]}), encoding='utf-8')
+            with patch('App.evaluation.OUT', path):
+                result = self.client.get('/api/evaluation').json()['result']
+        self.assertFalse(result['question_set_current'])
+        self.assertIn('Historical comparison', result['question_set_note'])
+        query = self.client.get('/api/queries/Q02').json()
+        self.assertEqual(query['question'], REVISIONS[2]['question'])
+        self.assertIn('project defaults', query['graph_scope'])
 
     def test_invalid_inputs_are_rejected(self):
         for data in [{'question': ''}, {'question': 'x' * 2001}, {'question': 'A question', 'mode': 'invent_answers'}]:

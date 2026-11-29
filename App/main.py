@@ -15,6 +15,7 @@ from .retrieval import Retriever
 from .llm import LLM, ModelUnavailable
 from .evaluation import Evaluator, validate_reasoning
 from .ontology import describe_ontology
+from .competency import REVISIONS
 
 
 class HistoryMessage(BaseModel):
@@ -127,6 +128,7 @@ def query(query_id: str, infer: bool = True):
     i = int(query_id[1:])
     sparql = app.state.retriever.queries[i]
     return {'id': query_id, 'question': app.state.retriever.cqs[i]['question'], 'sparql': sparql,
+            'graph_scope': REVISIONS[i]['graph_scope'] if i in REVISIONS else '',
             'infer': infer, 'rows': app.state.kg.query(sparql, infer)}
 
 
