@@ -60,7 +60,7 @@ After installing the dependencies, run:
 .\.venv\Scripts\python.exe -B -m uvicorn App.main:app --host 127.0.0.1 --port 8000
 ```
 
-The graph explorer, query lab, reasoning paths, and saved evaluation results work without a model. Generated chat explanations require a configured and available LLM.
+The ontology browser, graph explorer, query lab, reasoning paths, and saved evaluation results work without a model. Generated chat explanations require a configured and available LLM.
 
 ### Optional local model
 
@@ -93,13 +93,15 @@ An RDF triple is a **subject–predicate–object** statement. For example, a co
 
 The application reads the supplied RDF files using RDFLib. GraphDB is optional for running the application. Inference includes class membership through subclass relationships, broader relationships through subproperties, and supported property-chain conclusions. These are logical consequences of the supplied ontology and evidence, not new experimental findings.
 
+Open **Ontology** in the website to browse the same schema inspected in Protégé. Select a class to see its parents, applicable properties, and explicit or inferred membership counts. The object and data property tabs show domains, ranges, characteristics, and real data examples. **Rules & constraints** explains the declared inference chains, subproperty relationship, and class constraints. The page is read only; the Turtle and OWL download links provide the original schema files.
+
 Property characteristics and consistency checks are documented in `Report/property_characteristics.md`. The files in `Ontology/Reasoner_Tests` are isolated synthetic examples, including deliberately inconsistent cases. Their saved HermiT outputs are in `Results/Reasoner`. They must remain separate from the scientific graph.
 
 ## 4. What was completed in each iteration
 
 **Iteration 1:** archived and checked the source data; designed the ontology; transformed records into RDF; added SHACL validation and OWL reasoning; implemented 15 competency queries; checked query results locally and in GraphDB; and prepared diagrams, reasoner examples, and the Iteration 1 report.
 
-**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. The ZIP contains the implementation and recorded results. The supplied PDF is the **Iteration 1 report**, not an Iteration 2 report.
+**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. This repository includes the implementation and recorded results. The [consolidated report](Report/NeuroLead_Consolidated_Project_Report.pdf) covers both iterations. The [original Iteration 1 report](Report/NeuroLead_Iteration1_Report.pdf) is also available.
 
 ## 5. How a question is answered
 
@@ -124,6 +126,7 @@ There are three relationship edges, so it is called three-hop reasoning. In the 
 | --- | --- |
 | Research chat | Choose LLM only or KG + RAG, ask a supported question, then inspect the answer and any retrieved evidence. |
 | Graph explorer | Search for `CHEMBL39451`, inspect its properties, and follow its publication path. |
+| Ontology | Browse the class hierarchy, object properties, data properties, and declared rules from the Protégé schema. |
 | Query lab | Run one of Q01–Q15. Compare Q09 with inference disabled and enabled to demonstrate inferred compound membership. |
 | Evaluation | Expand a recorded question to compare the actual LLM-only and graph-grounded answers and their rubric checks. |
 | How to use | Follow the mode explanations, prepared comparison question, evidence workflow, and three-hop demonstration. |
@@ -148,7 +151,7 @@ Run the tests from the project folder:
 .\.venv\Scripts\python.exe -B -m unittest discover -s Tests -v
 ```
 
-The verified implementation has **23 passing tests**. They cover the original query results, changed thresholds, entity lookup, evidence paths, inference, negative controls, API validation, model-response checks, answer-mode context isolation, and hosted evaluation restrictions. These tests do not require a live LLM.
+The verified implementation has **25 passing tests**. They cover the original query results, changed thresholds, entity lookup, evidence paths, inference, negative controls, API validation, model-response checks, answer-mode context isolation, hosted evaluation restrictions, and ontology metadata and downloads. These tests do not require a live LLM.
 
 With a working LLM configuration, run a new paired experiment using:
 
@@ -182,10 +185,10 @@ The Vercel version displays the recorded evaluation and allows downloads. New co
 | `GraphDB` | Repository configuration using OWL2-RL. |
 | `Results` | Saved query outputs, data checks, inference checks, consistency-test evidence, and Iteration 2 evaluation results. |
 | `Tests` | Automated implementation tests. |
-| `Visualization` | Project diagrams and original screenshots. |
-| `Report` | Iteration 1 PDF, competency mapping, transformation explanations, references, and demonstration guidance. The application requires `competency_questions.csv`. |
+| `Visualization` | Project diagrams, original screenshots, and [Iteration 2 screenshots](Visualization/screenshots/iteration2). |
+| `Report` | Consolidated report, original Iteration 1 PDF, competency mapping, transformation explanations, references, and the [demo script](Report/NeuroLead_Video_Demo_Script.md). The application requires `competency_questions.csv`. |
 
-Within `App`, start with `main.py` for the API, `graph.py` for graph access and path tracing, `retrieval.py` for question planning and retrieval, `llm.py` for generation and response checks, and `evaluation.py` for the paired experiment. The interface is in `App/static` and needs no separate Node build.
+Within `App`, start with `main.py` for the API, `graph.py` for graph access and path tracing, `ontology.py` for the read-only schema catalogue, `retrieval.py` for question planning and retrieval, `llm.py` for generation and response checks, and `evaluation.py` for the paired experiment. The interface is in `App/static` and needs no separate Node build.
 
 ## 9. Optional Iteration 1 tools
 
@@ -208,3 +211,23 @@ Vercel uses `pyproject.toml` to find `App.main:app` and install the runtime depe
 Hosted generation needs a server-side OpenRouter key. Set `NEUROLEAD_LLM_URL`, `NEUROLEAD_MODEL`, and the secret `NEUROLEAD_LLM_API_KEY` in Vercel. The key is never a browser setting and must not be added to source files.
 
 The archive excludes API keys, local configuration, virtual environments, downloaded model weights, caches, temporary files, previous ZIPs, and Git history. Keep the included folder structure when extracting: the application resolves its datasets, queries, and evidence files relative to the project root.
+
+## 11. Review and upload this version
+
+Use an existing clone of the shared GitHub repository, or clone it first:
+
+```powershell
+git clone https://github.com/IamAhmed17/krr-project.git
+```
+
+Copy the contents of the extracted submission folder into that clone. Keep the clone's `.git` directory so the existing commit history is preserved. Do not initialize a separate repository from the ZIP. Install the dependencies, run the tests above, open the application, and review the changes with `git status` and `git diff`.
+
+After reviewing and testing the changes, commit from your own GitHub account:
+
+```powershell
+git add App Tests README.md Report Visualization
+git commit -m "Add ontology browser and consolidated project report"
+git push origin main
+```
+
+The connected Vercel project deploys pushes to `main`. The hosted OpenRouter secret stays in Vercel and is not part of this archive.

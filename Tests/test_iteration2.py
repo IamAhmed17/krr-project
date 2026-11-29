@@ -178,6 +178,40 @@ class APIBehavior(unittest.TestCase):
         self.assertEqual(self.client.get('/api/entity?uri=CHEMBL999999999').status_code, 404)
         self.assertEqual(self.client.get('/api/download/secrets.toml').status_code, 404)
 
+    def test_ontology_browser_exposes_schema_axioms_and_real_class_membership(self):
+        response = self.client.get('/api/ontology')
+        self.assertEqual(response.status_code, 200)
+        data = response.json()
+        self.assertTrue(data['read_only'])
+        self.assertEqual(data['counts'], {'classes': 17, 'object_properties': 11,
+                                          'data_properties': 25, 'schema_triples': 244})
+        classes = {r['name']: r for r in data['classes']}
+        objects = {r['name']: r for r in data['object_properties']}
+        values = {r['name']: r for r in data['data_properties']}
+        self.assertEqual(classes['Compound']['parents'][0]['name'], 'ChemicalEntity')
+        self.assertEqual(classes['Compound']['disjoint_with'][0]['name'], 'Measurement')
+        self.assertEqual(classes['Compound']['explicit_instances'], 0)
+        self.assertEqual(classes['Compound']['inferred_instances'], 1606)
+        self.assertTrue(any(p['property']['name'] == 'hasMeasurement' and p['inherited']
+                            for p in classes['BACEActiveLabelCompound']['properties']))
+        restriction = classes['Measurement']['restrictions'][0]
+        self.assertEqual((restriction['property']['name'], restriction['operator'], restriction['value']['name']),
+                         ('measuredTarget', 'someValuesFrom', 'Target'))
+        self.assertEqual(set(objects['hasMeasurement']['characteristics']),
+                         {'Asymmetric', 'Inverse functional', 'Irreflexive'})
+        chain = objects['supportedByPublication']['chains'][0]
+        self.assertEqual([r['name'] for r in chain], ['measuredInAssay', 'reportedIn'])
+        self.assertEqual(values['pIC50']['ranges'][0]['name'], 'xsd:decimal')
+        self.assertEqual(values['pIC50']['characteristics'], ['Functional'])
+        self.assertTrue(values['pIC50']['examples'])
+
+    def test_ontology_downloads_are_exact_source_files_and_allowlisted(self):
+        for extension in ['ttl', 'owl']:
+            response = self.client.get('/api/ontology/download/' + extension)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.content, (ROOT / f'Ontology/neurolead.{extension}').read_bytes())
+        self.assertEqual(self.client.get('/api/ontology/download/config.toml').status_code, 404)
+
     def test_hosted_evaluation_is_read_only_and_saved_results_remain_available(self):
         with patch.dict('os.environ', {'VERCEL': '1'}):
             response = self.client.get('/api/evaluation')

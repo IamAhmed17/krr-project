@@ -14,6 +14,7 @@ from .graph import N
 from .retrieval import Retriever
 from .llm import LLM, ModelUnavailable
 from .evaluation import Evaluator, validate_reasoning
+from .ontology import describe_ontology
 
 
 class HistoryMessage(BaseModel):
@@ -37,6 +38,7 @@ class PathQuestion(BaseModel):
 async def lifespan(app):
     settings = Settings.load()
     app.state.kg = KnowledgeGraph(settings)
+    app.state.ontology = describe_ontology(app.state.kg)
     app.state.retriever = Retriever(app.state.kg)
     app.state.llm = LLM(settings)
     app.state.evaluator = Evaluator(app.state.retriever, app.state.llm)
@@ -62,6 +64,21 @@ def health():
 @app.get('/api/catalog')
 def catalog():
     return [{'id': f'Q{i:02}', **row} for i, row in app.state.retriever.cqs.items()]
+
+
+@app.get('/api/ontology')
+def ontology():
+    return app.state.ontology
+
+
+@app.get('/api/ontology/download/{format}')
+def download_ontology(format: str):
+    formats = {'ttl': ('neurolead.ttl', 'text/turtle'),
+               'owl': ('neurolead.owl', 'application/rdf+xml')}
+    if format not in formats:
+        raise HTTPException(404, 'Choose the Turtle or OWL ontology.')
+    filename, media_type = formats[format]
+    return FileResponse(ROOT / 'Ontology' / filename, filename=filename, media_type=media_type)
 
 
 @app.post('/api/retrieve')

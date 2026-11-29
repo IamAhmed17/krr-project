@@ -1,0 +1,62 @@
+.ontology-downloads{display:flex;gap:18px;flex-shrink:0}
+.ontology-intro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 0 17px;font-size:12px;color:#52664c;line-height:1.7}
+.ontology-intro strong{display:block;font-size:12px;color:#30553f;margin-bottom:3px}
+#ontology-status{overflow-wrap:anywhere;font-size:11px;line-height:1.7;margin-bottom:19px}
+.ontology-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.ontology-stats>div{background:#fff;border:1px solid #dfe6d7;padding:17px 20px;border-radius:10px}
+.ontology-stats strong{display:block;font:26px Georgia,serif;color:#3b6245}
+.ontology-stats span{display:block;font-size:11px;color:#718164;margin-top:7px}
+.ontology-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ontology-tabs{display:flex;gap:4px;flex-wrap:wrap}
+.ontology-tabs button{padding:9px 13px;border:1px solid #dce5d2;border-radius:7px;font-size:12px;color:#536d44;background:white}
+.ontology-tabs button[aria-pressed="true"]{background:#254f40;border-color:#254f40;color:white}
+.ontology-tabs button:focus-visible,.ontology-term:focus-visible,.ontology-link:focus-visible{outline:2px solid #7f9b64;outline-offset:2px}
+.ontology-search{width:250px;background:white}
+.ontology-layout{display:grid;grid-template-columns:minmax(245px,30%) minmax(0,1fr);gap:20px;align-items:start}
+.ontology-list-panel{min-width:0;overflow:hidden}
+.ontology-list-heading{font-size:11px;font-weight:600;color:#708263;padding:17px 15px;border-bottom:1px solid #e9eee1}
+#ontology-list{padding:10px;max-height:690px;overflow:auto}
+.ontology-tree,.ontology-tree ul{list-style:none;margin:0;padding:0}
+.ontology-tree ul{margin-left:12px;padding-left:9px;border-left:1px solid #d8e2cc}
+.ontology-term{display:flex;align-items:center;gap:7px;padding:10px 8px;width:100%;text-align:left;border-radius:6px;font-size:12px;line-height:1.5;color:#445f37;overflow-wrap:anywhere}
+.ontology-term:hover{background:#f3f7ed}
+.ontology-term.selected{background:#eaf2df;color:#294d32;font-weight:600}
+.ontology-node-dot{width:6px;height:6px;border-radius:50%;background:#839c68;flex-shrink:0}
+.ontology-property{display:block;margin-bottom:3px}
+.ontology-property strong{font-size:12px;font-weight:500;display:block}
+.ontology-property span{font-size:10px;color:#7a8b6c;display:block;margin-top:4px;font-weight:400}
+.ontology-detail{padding:25px;min-width:0;scroll-margin-top:18px}
+.ontology-detail h2{font:25px Georgia,serif;color:#35573b;margin:10px 0}
+.ontology-uri{font:10px/1.7 Consolas,monospace;color:#869577;overflow-wrap:anywhere;margin:0 0 17px}
+.ontology-description{font-size:13px;line-height:1.9;color:#52674a}
+.ontology-detail h3{font-size:13px;color:#3e5d35;margin:23px 0 12px}
+.ontology-fields{margin-top:20px}
+.ontology-fields>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid #e8edde}
+.ontology-fields dt{font-size:11px;color:#7a8d69}
+.ontology-fields dd{font-size:12px;color:#4c663e;margin:0;line-height:1.7;overflow-wrap:anywhere}
+.ontology-link{font-size:12px;color:#3e6b42;text-decoration:underline;text-underline-offset:3px;text-align:left;overflow-wrap:anywhere}
+.ontology-separator{font-size:11px;color:#94a282}
+.ontology-instance-counts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 7px}
+.ontology-instance-counts>div{padding:14px;background:#f4f8ee;border:1px solid #e1e8d8;border-radius:8px}
+.ontology-instance-counts strong{font:23px Georgia,serif;color:#46653a;display:block}
+.ontology-instance-counts span{font-size:10px;color:#768967;margin-top:6px;display:block}
+.ontology-footnote{font-size:10px;line-height:1.8;color:#7c8e6c}
+.ontology-applicable{list-style:none;padding:0;margin:0}
+.ontology-applicable li{padding:10px 0;border-bottom:1px solid #edf1e6}
+.ontology-applicable li>span{display:block;font-size:10px;line-height:1.7;color:#819271;margin-top:4px}
+.ontology-records{display:flex;flex-wrap:wrap;gap:9px}
+.ontology-characteristic{padding:11px 13px;background:#f2f7e9;border:1px solid #dce7cf;border-radius:7px;margin-bottom:8px}
+.ontology-characteristic strong{display:block;font-size:12px;color:#3d6434}
+.ontology-characteristic span{display:block;font-size:11px;line-height:1.8;color:#6b825c;margin-top:5px}
+.ontology-axiom{padding:12px 14px;border:1px solid #dce6d1;border-radius:8px;background:#f7faf2;font-size:12px;line-height:2;color:#49643b;overflow-wrap:anywhere}
+.ontology-axiom code{font:10px Consolas,monospace;margin:0 6px;color:#758b63}
+.ontology-examples>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid #ecf0e4;font-size:11px;color:#829570}
+.ontology-examples code{font:11px/1.7 Consolas,monospace;color:#49643d;overflow-wrap:anywhere;max-width:100%;white-space:pre-wrap}
+.ontology-rules-intro{max-width:800px;margin:0 0 24px}
+.ontology-rules-intro h2{font:23px Georgia,serif;color:#3a5c3b}
+.ontology-rules-intro p,.ontology-rule p{font-size:13px;line-height:1.9;color:#657d55}
+.ontology-rule-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.ontology-rule{padding:23px;min-width:0}
+.ontology-rule h2{font:20px Georgia,serif;color:#3c5d38;margin:12px 0 18px;overflow-wrap:anywhere}
+@media(max-width:1100px){.ontology-controls{align-items:stretch}.ontology-search{width:100%}.ontology-layout{grid-template-columns:245px minmax(0,1fr)}.ontology-detail{padding:20px}}
+@media(max-width:760px){.ontology-layout{grid-template-columns:1fr}.ontology-rule-grid{grid-template-columns:1fr}#ontology-list{max-height:300px}.ontology-intro{grid-template-columns:1fr;gap:9px}.ontology-intro strong{display:inline;margin-right:5px}.ontology-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ontology-stats>div{padding:14px 16px}.ontology-tabs{width:100%}.ontology-tabs button{flex:1 1 40%;padding:10px 8px;font-size:11px}.ontology-fields>div{grid-template-columns:90px minmax(0,1fr)}.ontology-detail h2{font-size:23px;overflow-wrap:anywhere}.ontology-rule{padding:20px}.ontology-downloads{gap:14px}}

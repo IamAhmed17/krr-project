@@ -6,6 +6,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23153f38'/%3E%3Cpath d='M10 28V12l20 16V12' stroke='%23e4f5d1' stroke-width='3' fill='none'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="/static/guide.css">
+  <link rel="stylesheet" href="/static/ontology.css">
 </head>
 <body>
 <svg class="icon-defs" aria-hidden="true"><defs>
@@ -34,6 +35,7 @@
     <nav aria-label="Workspace">
       <button class="nav-item active" data-view="chat"><svg><use href="#i-chat"/></svg>Research chat<span class="nav-dot"></span></button>
       <button class="nav-item" data-view="explorer"><svg><use href="#i-graph"/></svg>Graph explorer</button>
+      <button class="nav-item" data-view="ontology"><svg><use href="#i-book"/></svg>Ontology</button>
       <button class="nav-item" data-view="queries"><svg><use href="#i-code"/></svg>Query lab<span class="tiny-count">15</span></button>
       <button class="nav-item" data-view="evaluation"><svg><use href="#i-chart"/></svg>Evaluation</button>
       <button class="nav-item" data-view="guide"><svg><use href="#i-book"/></svg>How to use</button>
@@ -87,9 +89,20 @@
       <article class="panel guide-card"><h2>Use the rest of the workspace</h2><div class="guide-navigation"><div><button class="text-btn" data-view="explorer">Graph explorer <svg><use href="#i-arrow"/></svg></button><p>Search records, inspect properties, and follow actual relationships. It works without an LLM.</p></div><div><button class="text-btn" data-view="queries">Query lab <svg><use href="#i-arrow"/></svg></button><p>Run Q01–Q15. Compare Q09 with inference off and on to show subclass-based compound membership.</p></div><div><button class="text-btn" data-view="evaluation">Evaluation <svg><use href="#i-arrow"/></svg></button><p>Inspect the recorded comparison of ten questions with the same model and settings. Expand a row to see the actual answers and automatic rubric checks.</p></div></div><p class="guide-scope">Both chat modes need a connected LLM. Graph retrieval, query results, and saved evaluations can still be inspected when the model is offline. Evidence and citation checks support inspection; they do not guarantee every generated claim is correct. This is a research tool, not a source of clinical advice.</p></article>
     </section>
 
+    <section class="view full-view" id="view-ontology" aria-label="Ontology browser">
+      <div class="section-heading"><div><span class="eyebrow">THE MODEL BEHIND THE GRAPH</span><h1>Ontology browser</h1><p>Explore the same classes, properties and rules inspected in Protégé.</p></div><div class="ontology-downloads"><a class="text-btn" href="/api/ontology/download/ttl">Turtle <svg><use href="#i-download"/></svg></a><a class="text-btn" href="/api/ontology/download/owl">OWL <svg><use href="#i-download"/></svg></a></div></div>
+      <div class="ontology-intro"><span><strong>Class</strong> A category, such as Compound.</span><span><strong>Object property</strong> A link, such as hasMeasurement.</span><span><strong>Data property</strong> A value, such as pIC50.</span></div>
+      <div id="ontology-status" class="quiet small" role="status">The ontology loads when you open this page.</div>
+      <div class="ontology-stats" id="ontology-stats"></div>
+      <div class="ontology-controls"><div class="ontology-tabs" role="group" aria-label="Ontology categories"><button type="button" data-ontology-tab="classes" aria-pressed="true">Classes</button><button type="button" data-ontology-tab="object_properties" aria-pressed="false">Object properties</button><button type="button" data-ontology-tab="data_properties" aria-pressed="false">Data properties</button><button type="button" data-ontology-tab="rules" aria-pressed="false">Rules & constraints</button></div><label class="search-box ontology-search"><svg><use href="#i-search"/></svg><input id="ontology-search" type="search" placeholder="Search the ontology…" aria-label="Search ontology terms" maxlength="120"></label></div>
+      <div class="ontology-layout" id="ontology-layout"><aside class="panel ontology-list-panel" aria-label="Ontology terms"><div class="ontology-list-heading" id="ontology-list-heading">Class hierarchy</div><div id="ontology-list"></div></aside><article class="panel ontology-detail" id="ontology-detail" aria-live="polite"><p class="quiet">Select a term to inspect its definition.</p></article></div>
+      <div id="ontology-rules" class="hidden"></div>
+    </section>
+
     <section class="view full-view" id="view-about"><div class="section-heading"><div><span class="eyebrow">BUILT ON TRACEABLE KNOWLEDGE</span><h1>Project & sources</h1><p>How NeuroLead retrieves, reasons, and explains.</p></div><span class="tag">Iteration 2 · Option C</span></div><div id="about-content"></div></section>
   </main>
 </div>
 <div class="toast" id="toast" role="status"></div>
 <script src="/static/app.js" defer></script>
+<script src="/static/ontology.js" defer></script>
 </body></html>

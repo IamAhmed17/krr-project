@@ -7,3 +7,4 @@
 .chat-view.active{min-height:0}.chat-scroll{min-height:0}.composer-wrap{flex-shrink:0}.evidence-body{min-height:0}@media(max-height:700px){.welcome{margin-top:10px}.hero-emblem{margin-bottom:12px}.welcome h1{font-size:32px}.welcome>p{margin-bottom:10px}.suggestion-grid{margin-top:17px}.suggestion{min-height:70px;padding-top:13px;padding-bottom:13px}}
 
 .graph-fact-summary{margin:8px 0 16px 33px;border:1px solid #dce7d1;border-radius:9px;background:#f1f6e9;padding:12px 14px}.graph-fact-summary summary{font-size:11px;color:#547445;cursor:pointer;font-weight:600}.graph-fact-summary p{font-size:11px;line-height:1.8;color:#6e855f;margin:10px 0 0}.generated-label{font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:#8d9d80;padding-left:33px;margin-bottom:6px}
+.sidebar{overflow-y:auto}

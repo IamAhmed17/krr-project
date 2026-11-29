@@ -23,12 +23,13 @@ function toast(text) { $('#toast').textContent = text; $('#toast').classList.add
 function switchView(view, preserveGraph=false) {
   state.view=view; $$('.view').forEach(x=>x.classList.toggle('active',x.id===`view-${view}`));
   $$('.nav-item').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
-  $('#page-name').textContent = {chat:'Research chat',explorer:'Graph explorer',queries:'Query lab',evaluation:'Evaluation',guide:'How to use',about:'Project & sources'}[view];
+  $('#page-name').textContent = {chat:'Research chat',explorer:'Graph explorer',ontology:'Ontology',queries:'Query lab',evaluation:'Evaluation',guide:'How to use',about:'Project & sources'}[view];
   $('#sidebar').classList.remove('open');
   if(view==='explorer') { searchEntities(); if(!preserveGraph) loadGraph(state.graphEntity); }
   if(view==='queries' && !state.queryData) loadQuery(state.queryId);
   if(view==='evaluation') loadEvaluation();
   if(view==='about') loadAbout();
+  if(view==='ontology') loadOntology();
 }
 document.addEventListener('click', e => {
   const modeButton=e.target.closest('[data-answer-mode]'); if(modeButton) setAnswerMode(modeButton.dataset.answerMode);
