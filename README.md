@@ -17,7 +17,7 @@ Final report: [Consolidated project report](Report/NeuroLead_Consolidated_Projec
 
 Demonstration video (2:35): [Watch on Google Drive](https://drive.google.com/file/d/1lgbq8xX-hQlMTyV4potsFrsW7wsll4GG/view?usp=sharing)
 
-Submitted implementation: [`8f7a90ba34eadbf0ac68ffafef3af8997f97eddb`](https://github.com/IamAhmed17/krr-project/commit/8f7a90ba34eadbf0ac68ffafef3af8997f97eddb). Subsequent report and repository-cleanup commits do not change the implementation.
+Implementation snapshot: [`b08c806`](https://github.com/IamAhmed17/krr-project/commit/b08c806), including the five broader competency questions. The report and saved comparison results were updated on 29 November 2026.
 
 ## 1. What the project does
 
@@ -151,7 +151,7 @@ Useful chat examples:
 
 The first question returns **101 matching records** for the supplied graph and supported default property constraints. The planner supports a defined set of domain operations; it is not an unrestricted question-answering system. Clinical questions and unknown identifiers are treated as evidence limitations.
 
-CQ01, CQ02, CQ03, CQ12 and CQ15 now ask broader conceptual questions. Both modes can give a general explanation; KG + RAG additionally supplies an actual graph illustration. The existing SPARQL operations and default example thresholds are unchanged. General-concept checks are the same in both modes, while graph-example checks are reported separately. The saved 27 November experiment and formal report retain the earlier question wording and scores until a new paired run and report revision are prepared.
+CQ01, CQ02, CQ03, CQ12 and CQ15 now ask broader conceptual questions. Both modes can give a general explanation; KG + RAG additionally supplies an actual graph illustration. The existing SPARQL operations and default example thresholds are unchanged. General-concept checks are the same in both modes, while graph-example checks are reported separately. The saved 29 November experiment uses the revised wording: both modes passed the general-concept checks for those five questions. Under the published automatic rubric, LLM only passed 5/10 questions and KG + RAG passed 10/10, with graph evidence available for 0/10 and 10/10 answers respectively. These are rubric scores, not a guarantee that every sentence is scientifically correct. CQ15 did not pass the separate graph-illustration check; its response also calls the 60 excluded observations a cutoff, although 60 is a result count. The report retains these limitations and the original screenshot wording.
 
 ## 7. Tests, evaluation, and saved evidence
 

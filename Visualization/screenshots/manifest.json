@@ -26,5 +26,45 @@
   {
     "file": "Visualization/screenshots/original/class_hierarchy.png",
     "sha256": "1ba6c68d9bd4818ca285c33b9ac6308ac116d1ccc8a1419bfd7d1573ec2687fc"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq01_kg_rag.png",
+    "sha256": "f2150a67a5dc99878880352c7198ce8abbfa68e7da3f9ce36385203e5737478a"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq01_llm_only.png",
+    "sha256": "b8be8315a0eb7f0b1a46b47ddb03f840b2999a209350356098a7851eef68acd5"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq02_kg_rag.png",
+    "sha256": "f02b5bdfebcc52b3a31cc38302ac4f8ad14e5b7a94979a73ad7913183f8f899e"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq02_llm_only.png",
+    "sha256": "83b11b753496bbf9adcb3852b937d9eaa4e043af03fe2e226246e6c4ca720edb"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq03_kg_rag.png",
+    "sha256": "d6278c9fc3c4b60e1f1f7064923e7d62353e16f5a133b7abbb6155eb2fb99531"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq03_llm_only.png",
+    "sha256": "3c7ea8911afb20a83aed8a92c9b042588f970950072f98e1ccf6246a7af443ca"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq12_kg_rag.png",
+    "sha256": "8da9a15e48aa512b689445400d238dc7325089eda9660f9cad4179b9abefaa04"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq12_llm_only.png",
+    "sha256": "1f0aaf0e4d0b7d490bf4c97f082bd1f5d8163600924edfbb2aef6f9cd31ba1ff"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq15_kg_rag.png",
+    "sha256": "b6c45b0966c5935512bd688514541ff35c9d9860fd3a5ef496ade657a6e98cfd"
+  },
+  {
+    "file": "Visualization/screenshots/comparison/cq15_llm_only.png",
+    "sha256": "ec294ea621eb4459742f16a5c4b228d89c59a3a2aee96332f24372ee8e18c935"
   }
 ]
