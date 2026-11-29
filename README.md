@@ -13,7 +13,7 @@ Repository: https://github.com/IamAhmed17/krr-project
 
 Hosted application: https://neurolead-topaz.vercel.app
 
-Final report: [Consolidated project report](Report/NeuroLead_Consolidated_Project_Report.pdf)
+Final report: [Consolidated project report](Report/i242536_i240115-krr.pdf)
 
 Demonstration video (2:35): [Watch on Google Drive](https://drive.google.com/file/d/1lgbq8xX-hQlMTyV4potsFrsW7wsll4GG/view?usp=sharing)
 
@@ -109,7 +109,7 @@ Property characteristics and consistency checks are documented in `Report/proper
 
 **Iteration 1:** archived and checked the source data; designed the ontology; transformed records into RDF; added SHACL validation and OWL reasoning; implemented 15 competency queries; checked query results locally and in GraphDB; and prepared diagrams, reasoner examples, and the Iteration 1 report.
 
-**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. This repository includes the implementation and recorded results. The [consolidated report](Report/NeuroLead_Consolidated_Project_Report.pdf) covers both iterations and is the final submission report.
+**Iteration 2 implementation:** added a FastAPI application with a browser interface, live retrieval, controlled question planning, multi-hop path tracing, LLM explanations with evidence citations, and a paired evaluation comparing answers with and without graph context. This repository includes the implementation and recorded results. The [consolidated report](Report/i242536_i240115-krr.pdf) covers both iterations and is the final submission report.
 
 ## 5. How a question is answered
 
@@ -178,7 +178,7 @@ This makes real model requests and writes new results under `Results/Iteration2`
 | `Results/Iteration2/explainability_examples.json` | Three recorded generated answers with retrieved evidence and paths. |
 | `Results/Iteration2/reasoning_validation.json` | Independent path checks against Q03, Q04, Q05, and Q14, including a removed-edge negative control. |
 
-In the included hosted-model experiment, the disclosed automatic fact-summary rubric scored **1/10 LLM-only** and **10/10 graph-grounded**. Most baseline failures were abstentions. These scores apply to that recorded model and snapshot; they are not a general accuracy claim or exhaustive human grading.
+In the included hosted-model experiment, the disclosed automatic fact-summary rubric scored **5/10 LLM-only** and **10/10 graph-grounded**. Most baseline failures were abstentions. These scores apply to that recorded model and snapshot; they are not a general accuracy claim or exhaustive human grading.
 
 The Vercel version displays the recorded evaluation and allows downloads. New comparison runs are disabled there because the current runner uses local files and an in-process background thread. Run new comparisons on your own local installation.
 
